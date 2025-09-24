@@ -1,0 +1,314 @@
+@page
+@model DeviceChartModel
+@{
+    ViewData["Title"] = "Biểu đồ thiết bị";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="card-title mb-0">
+                            <i class="fas fa-chart-line"></i> Biểu đồ dữ liệu thiết bị PM5320
+                        </h4>
+                        <div class="d-flex align-items-center gap-3">
+                            <!-- Connection Status Indicator -->
+                            <div id="connectionStatus" class="connection-status">
+                                <span class="status-badge status-unknown">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span class="status-text">Đang kiểm tra...</span>
+                                </span>
+                            </div>
+                            
+                            <!-- Control Buttons -->
+                            <div class="btn-group" role="group">
+                                <button type="button" class="btn btn-sm btn-success" id="startMonitoring">
+                                    <i class="fas fa-play"></i> Bắt đầu
+                                </button>
+                                <button type="button" class="btn btn-sm btn-danger" id="stopMonitoring">
+                                    <i class="fas fa-stop"></i> Dừng
+                                </button>
+                                <button type="button" class="btn btn-sm btn-info" id="exportData">
+                                    <i class="fas fa-download"></i> Xuất dữ liệu
+                                </button>
+                                <button type="button" class="btn btn-sm btn-warning" id="resetChart">
+                                    <i class="fas fa-undo"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="deviceSelect">Chọn thiết bị:</label>
+                                <select class="form-control" id="deviceSelect">
+                                    <option value="">-- Chọn thiết bị --</option>
+                                    @foreach (var device in Model.Devices)
+                                    {
+                                        var selected = device.Id == Model.DefaultDeviceId ? "selected" : "";
+                                        <option value="@device.Id" selected="@selected">@device.Name (@device.IpAddress)</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="form-group">
+                                <label>Chọn tham số (tối đa 4):</label>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <select class="form-control parameter-select" id="parameterSelect1" disabled>
+                                            <option value="">-- Tham số 1 --</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select class="form-control parameter-select" id="parameterSelect2" disabled>
+                                            <option value="">-- Tham số 2 --</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select class="form-control parameter-select" id="parameterSelect3" disabled>
+                                            <option value="">-- Tham số 3 --</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select class="form-control parameter-select" id="parameterSelect4" disabled>
+                                            <option value="">-- Tham số 4 --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="small-box bg-info">
+                                <div class="inner">
+                                    <h3 id="currentValue">--</h3>
+                                    <p id="currentLabel">Giá trị hiện tại</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="small-box bg-success">
+                                <div class="inner">
+                                    <h3 id="minValue">--</h3>
+                                    <p>Giá trị min</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="small-box bg-warning">
+                                <div class="inner">
+                                    <h3 id="maxValue">--</h3>
+                                    <p>Giá trị max</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="small-box bg-danger">
+                                <div class="inner">
+                                    <h3 id="avgValue">--</h3>
+                                    <p>Giá trị trung bình</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title" id="chartTitle">Biểu đồ dữ liệu</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container" style="position: relative; height:400px;">
+                                        <canvas id="deviceChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="~/js/device-chart.js"></script>
+    
+    <script>
+        // Truyền dữ liệu từ server sang JavaScript
+        // Đảm bảo DefaultDeviceId là string để so sánh nhất quán với value của option
+        window.defaultDeviceId = "@(Model.DefaultDeviceId)"; 
+        window.devices = @Html.Raw(Json.Serialize(Model.Devices.Select(d => new { id = d.Id, name = d.Name, ipAddress = d.IpAddress })));
+    </script>
+    
+    <style>
+        /* Your existing small-box and card-tools styles remain unchanged */
+        .small-box {
+            display: block;
+            position: relative;
+            margin-bottom: 20px;
+            box-shadow: 0 0 1px rgba(0,0,0,.125), 0 1px 3px rgba(0,0,0,.2);
+            border-radius: 0.25rem;
+        }
+        
+        .small-box > .inner {
+            padding: 10px;
+        }
+        
+        .small-box h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            white-space: nowrap;
+            padding: 0;
+        }
+        
+        .small-box p {
+            font-size: 1rem;
+        }
+        
+        .small-box > .icon {
+            color: rgba(0,0,0,.15);
+            z-index: 0;
+        }
+        
+        .small-box > .icon > i {
+            font-size: 70px;
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            transition: transform .3s linear;
+        }
+        
+        .small-box:hover > .icon > i {
+            transform: scale(1.1);
+        }
+        
+        .bg-info {
+            background-color: #17a2b8 !important;
+        }
+        
+        .bg-success {
+            background-color: #28a745 !important;
+        }
+        
+        .bg-warning {
+            background-color: #ffc107 !important;
+        }
+        
+        .bg-danger {
+            background-color: #dc3545 !important;
+        }
+        
+        .small-box h3, .small-box p {
+            color: #fff;
+        }
+        
+        .card-tools {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn-group .btn {
+            margin-right: 2px;
+        }
+        
+        .chart-container {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+        }
+        
+        /* Connection Status Styles */
+        .connection-status {
+            display: flex;
+            align-items: center;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 2px solid;
+            transition: all 0.3s ease;
+        }
+        
+        .status-badge i {
+            font-size: 16px;
+        }
+        
+        .status-unknown {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            border-color: #dee2e6;
+        }
+        
+        .status-connecting {
+            background-color: #fff3cd;
+            color: #856404;
+            border-color: #ffeaa7;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-connected {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+        
+        .status-disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+        
+        
+        /* Hide chart when disconnected */
+        .chart-disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        .chart-disabled::after {
+            content: "Thiết bị không kết nối";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            z-index: 10;
+        }
+    </style>
+}

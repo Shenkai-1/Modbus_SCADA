@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PM5320 Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            color: #0d6efd !important;
+        }
+        .main-content {
+            padding: 2rem 0;
+        }
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 1rem 0;
+            margin-top: 2rem;
+        }
+        
+        /* Unit Display Styles */
+        .unit-value {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .unit-text {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-left: 2px;
+        }
+        .alarm-value {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-bolt"></i> PM5320 Manager
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Statistics">
+                            <i class="fas fa-chart-line"></i> Thống kê
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Alarms">
+                            <i class="fas fa-exclamation-triangle"></i> Cảnh báo
+                            <span id="alarm-badge" class="badge bg-danger ms-1" style="display: none;">0</span>
+                        </a>
+                    </li>
+                    @if (Context.Session.GetString("UserRole") == "Admin")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin">
+                                <i class="fas fa-cogs"></i> Quản trị
+                            </a>
+                        </li>
+                        @* <li class="nav-item">
+                            <a class="nav-link" href="/Config">
+                                <i class="fas fa-cog"></i> Cấu hình
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Users">
+                                <i class="fas fa-users"></i> Quản lý người dùng
+                            </a>
+                        </li> *@
+                    }
+                </ul>
+                <ul class="navbar-nav">
+                    @if (!string.IsNullOrEmpty(Context.Session.GetString("UserId")))
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i>
+                                @Context.Session.GetString("UserFullName") (@Context.Session.GetString("Username"))
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><span class="dropdown-item-text text-muted">
+                                    <i class="fas fa-user-tag me-2"></i>@Context.Session.GetString("UserRole")
+                                </span></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/Profile">
+                                    <i class="fas fa-user-edit me-2"></i>Hồ sơ cá nhân
+                                </a></li>
+                                <li><a class="dropdown-item" href="/ChangePassword">
+                                    <i class="fas fa-key me-2"></i>Đổi mật khẩu
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="logoutUser(event)">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất
+                                </a></li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Login">
+                                <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Register">
+                                <i class="fas fa-user-plus"></i> Đăng ký
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">
+                &copy; 2024 PM5320 Manager - Quản lý thiết bị Schneider Electric PM5320
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.0/signalr.min.js"></script>
+    
+    <!-- Alarm Notification Container -->
+    <div id="alarm-notification-container" class="position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+    
+    <script>
+        // Global Alarm Manager
+        class AlarmManager {
+            constructor() {
+                this.connection = new signalR.HubConnectionBuilder()
+                    .withUrl("/pm5320hub")
+                    .build();
+                    
+                this.setupSignalRHandlers();
+                this.startConnection();
+            }
+            
+            setupSignalRHandlers() {
+                this.connection.on("AlarmTriggered", (alarms) => {
+                    console.log("Alarms triggered:", alarms);
+                    this.handleNewAlarms(alarms);
+                });
+                
+                this.connection.on("AlarmAcknowledged", (alarmId) => {
+                    console.log("Alarm acknowledged:", alarmId);
+                    this.hideAlarmNotification(alarmId);
+                });
+                
+                this.connection.on("AlarmCleared", (alarmId) => {
+                    console.log("Alarm cleared:", alarmId);
+                    this.hideAlarmNotification(alarmId);
+                });
+            }
+            
+            async startConnection() {
+                try {
+                    await this.connection.start();
+                    console.log("SignalR connected for alarms");
+                } catch (err) {
+                    console.error("SignalR connection error:", err);
+                    // Retry after 5 seconds
+                    setTimeout(() => this.startConnection(), 5000);
+                }
+            }
+            
+            handleNewAlarms(alarms) {
+                alarms.forEach(alarm => {
+                    this.showAlarmPopup(alarm);
+                });
+                
+                // Update alarm badge in navbar if exists
+                this.updateAlarmBadge();
+            }
+            
+            showAlarmPopup(alarm) {
+                const alarmId = `alarm-popup-${alarm.id}`;
+                const typeClass = alarm.type === 'High' ? 'danger' : 'warning';
+                const typeIcon = alarm.type === 'High' ? 'fa-exclamation-triangle' : 'fa-exclamation-circle';
+                
+                const popup = `
+                    <div id="${alarmId}" class="card border-${typeClass} mb-3 alarm-popup" style="max-width: 400px; animation: slideInRight 0.5s ease-out;">
+                        <div class="card-header bg-${typeClass} text-white d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas ${typeIcon} me-2"></i>
+                                <strong>Cảnh báo ${alarm.type === 'High' ? 'Cao' : 'Thấp'}</strong>
+                            </div>
+                            <button type="button" class="btn-close btn-close-white" onclick="alarmManager.dismissPopup('${alarmId}')" aria-label="Close"></button>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-title mb-2">
+                                <i class="fas fa-microchip me-2 text-primary"></i>
+                                ${alarm.deviceName}
+                            </h6>
+                            <p class="card-text mb-2">
+                                <strong>${alarm.parameterName}:</strong> 
+                                <span class="badge bg-${typeClass} alarm-value">
+                                    <span class="unit-value">${alarm.currentValue.toFixed(2)}</span>
+                                    <span class="unit-text">${alarm.parameterUnit || ''}</span>
+                                </span>
+                            </p>
+                            <p class="card-text text-muted small mb-3">
+                                ${alarm.alarmMessage}
+                            </p>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary btn-sm" onclick="alarmManager.viewAlarmDetails(${alarm.id})">
+                                    <i class="fas fa-eye me-1"></i>
+                                    Xem chi tiết
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="alarmManager.acknowledgeAlarm(${alarm.id})">
+                                    <i class="fas fa-check me-1"></i>
+                                    Xác nhận
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer text-muted small">
+                            <i class="fas fa-clock me-1"></i>
+                            ${new Date(alarm.createdAt).toLocaleString('vi-VN')}
+                        </div>
+                    </div>
+                `;
+                
+                const container = document.getElementById('alarm-notification-container');
+                container.insertAdjacentHTML('beforeend', popup);
+                
+                // Auto-hide after 30 seconds if not acknowledged
+                setTimeout(() => {
+                    this.dismissPopup(alarmId);
+                }, 30000);
+                
+                // Play notification sound
+                this.playAlarmSound();
+            }
+            
+            dismissPopup(alarmId) {
+                const popup = document.getElementById(alarmId);
+                if (popup) {
+                    popup.style.animation = 'slideOutRight 0.5s ease-in';
+                    setTimeout(() => {
+                        popup.remove();
+                    }, 500);
+                }
+            }
+            
+            hideAlarmNotification(alarmId) {
+                const popup = document.getElementById(`alarm-popup-${alarmId}`);
+                if (popup) {
+                    this.dismissPopup(`alarm-popup-${alarmId}`);
+                }
+            }
+            
+            async viewAlarmDetails(alarmId) {
+                // Redirect to alarms page with specific alarm highlighted
+                window.location.href = `/Alarms?highlight=${alarmId}`;
+            }
+            
+            async acknowledgeAlarm(alarmId) {
+                try {
+                    const response = await fetch(`/api/Alarm/${alarmId}/acknowledge`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        // Hide the popup
+                        this.hideAlarmNotification(alarmId);
+                        
+                        // Show success message
+                        this.showToast('Đã xác nhận cảnh báo thành công', 'success');
+                        
+                        // Notify other clients via SignalR
+                        await this.connection.invoke("AlarmAcknowledged", alarmId);
+                    } else {
+                        this.showToast('Lỗi khi xác nhận cảnh báo', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error acknowledging alarm:', error);
+                    this.showToast('Lỗi khi xác nhận cảnh báo', 'error');
+                }
+            }
+            
+            updateAlarmBadge() {
+                // Update alarm count badge in navbar if exists
+                const alarmLink = document.querySelector('a[href="/Alarms"]');
+                if (alarmLink) {
+                    const badge = alarmLink.querySelector('.badge') || document.createElement('span');
+                    badge.className = 'badge bg-danger ms-1';
+                    
+                    // Get current active popups count
+                    const activePopups = document.querySelectorAll('.alarm-popup').length;
+                    
+                    if (activePopups > 0) {
+                        badge.textContent = activePopups;
+                        if (!alarmLink.querySelector('.badge')) {
+                            alarmLink.appendChild(badge);
+                        }
+                    } else {
+                        badge.remove();
+                    }
+                }
+            }
+            
+            playAlarmSound() {
+                // Create audio element for notification sound
+                try {
+                    const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwfCSmCze7JayAIGWa96+GZRw0PUKvl6rBbGv8+jdHtyHQjBSF+zfDfnk8NjAgA7+/e6/7/7+/nC4FBAAMA/gAA');
+                    audio.volume = 0.3;
+                    audio.play().catch(e => console.log('Could not play alarm sound:', e));
+                } catch (e) {
+                    console.log('Audio not supported:', e);
+                }
+            }
+            
+            showToast(message, type = 'info') {
+                const toastClass = type === 'success' ? 'bg-success' : type === 'error' ? 'bg-danger' : 'bg-info';
+                const toastHtml = `
+                    <div class="toast align-items-center text-white ${toastClass} border-0" role="alert" style="margin-bottom: 10px;">
+                        <div class="d-flex">
+                            <div class="toast-body">
+                                ${message}
+                            </div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                        </div>
+                    </div>
+                `;
+                
+                const container = document.getElementById('alarm-notification-container');
+                container.insertAdjacentHTML('beforeend', toastHtml);
+                
+                const toastElement = container.lastElementChild;
+                const toast = new bootstrap.Toast(toastElement, { delay: 5000 });
+                toast.show();
+                
+                // Remove element after hiding
+                toastElement.addEventListener('hidden.bs.toast', () => {
+                    toastElement.remove();
+                });
+            }
+        }
+
+        // Initialize Alarm Manager when DOM is ready
+        let alarmManager;
+        document.addEventListener('DOMContentLoaded', function() {
+            alarmManager = new AlarmManager();
+            
+            // Update alarm badge periodically
+            setInterval(() => {
+                if (alarmManager) {
+                    alarmManager.updateAlarmBadge();
+                }
+            }, 5000);
+        });
+    </script>
+    
+    <style>
+        @@keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @@keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+        
+        .alarm-popup {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        
+        .alarm-popup .card-header {
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .alarm-popup .btn {
+            font-size: 0.875rem;
+        }
+        
+        .navbar .badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @@keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.0/signalr.min.js"></script>
+    
+    <script>
+        // Global Alarm Manager
+        class GlobalAlarmManager {
+            constructor() {
+                this.connection = null;
+                this.initializeSignalR();
+            }
+
+            async initializeSignalR() {
+                try {
+                    this.connection = new signalR.HubConnectionBuilder()
+                        .withUrl("/pm5320hub")
+                        .withAutomaticReconnect()
+                        .build();
+
+                    // Setup alarm notification handler
+                    this.connection.on("AlarmTriggered", (alarms) => {
+                        console.log("🚨 Alarms triggered:", alarms);
+                        this.handleAlarmNotifications(alarms);
+                    });
+
+                    // Start connection
+                    await this.connection.start();
+                    console.log("✅ Global AlarmManager SignalR connected");
+                } catch (err) {
+                    console.error("❌ Global AlarmManager SignalR connection error:", err);
+                    // Retry after 5 seconds
+                    setTimeout(() => this.initializeSignalR(), 5000);
+                }
+            }
+
+            handleAlarmNotifications(alarms) {
+                if (!Array.isArray(alarms) || alarms.length === 0) {
+                    return;
+                }
+
+                alarms.forEach(alarm => {
+                    this.showAlarmPopup(alarm);
+                });
+            }
+
+            showAlarmPopup(alarm) {
+                // Create alarm modal
+                const modalId = `alarmModal_${alarm.id}_${Date.now()}`;
+                const modalHtml = `
+                    <div class="modal fade" id="${modalId}" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content border-danger">
+                                <div class="modal-header bg-danger text-white">
+                                    <h5 class="modal-title">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                        🚨 CẢNH BÁO THIẾT BỊ
+                                    </h5>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="alert alert-danger d-flex align-items-center" role="alert">
+                                        <i class="fas fa-exclamation-triangle fa-2x me-3"></i>
+                                        <div>
+                                            <h6 class="alert-heading mb-2">
+                                                <strong>${alarm.deviceName}</strong> - ${alarm.parameterName}
+                                            </h6>
+                                            <p class="mb-1">
+                                                <strong>Giá trị hiện tại:</strong> 
+                                                <span class="badge bg-${alarm.type === 'High' ? 'danger' : 'warning'} fs-6 alarm-value">
+                                                    <span class="unit-value">${alarm.currentValue.toFixed(2)}</span>
+                                                    <span class="unit-text">${alarm.parameterUnit || ''}</span>
+                                                </span>
+                                            </p>
+                                            <p class="mb-1">
+                                                <strong>Ngưỡng ${alarm.type === 'High' ? 'cao' : 'thấp'}:</strong> 
+                                                <span class="alarm-value">
+                                                    <span class="unit-value">${alarm.thresholdValue?.toFixed(2)}</span>
+                                                    <span class="unit-text">${alarm.parameterUnit || ''}</span>
+                                                </span>
+                                            </p>
+                                            <p class="mb-0">
+                                                <strong>Thông báo:</strong> ${alarm.alarmMessage}
+                                            </p>
+                                            <small class="text-muted">
+                                                <i class="fas fa-clock me-1"></i>
+                                                ${new Date(alarm.createdAt).toLocaleString('vi-VN')}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                        <i class="fas fa-times me-1"></i>Hủy
+                                    </button>
+                                    <button type="button" class="btn btn-primary" onclick="globalAlarmManager.viewAlarmDetails('${modalId}')">
+                                        <i class="fas fa-eye me-1"></i>Xem chi tiết
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Add modal to page
+                document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById(modalId));
+                modal.show();
+
+                // Auto remove modal after it's hidden
+                document.getElementById(modalId).addEventListener('hidden.bs.modal', function () {
+                    this.remove();
+                });
+
+                // Play alarm sound (optional)
+                this.playAlarmSound();
+            }
+
+            viewAlarmDetails(modalId) {
+                // Close current modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById(modalId));
+                modal.hide();
+
+                // Redirect to alarms page
+                window.location.href = '/Alarms';
+            }
+
+            playAlarmSound() {
+                try {
+                    // Create a simple beep sound
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+
+                    oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+
+                    oscillator.start();
+                    oscillator.stop(audioContext.currentTime + 0.2);
+                } catch (err) {
+                    console.log("Could not play alarm sound:", err);
+                }
+            }
+        }
+
+        // Initialize global alarm manager when page loads
+        let globalAlarmManager;
+        document.addEventListener('DOMContentLoaded', function() {
+            globalAlarmManager = new GlobalAlarmManager();
+        });
+
+        // Logout function using API
+        async function logoutUser(event) {
+            // Prevent default action if event is provided
+            if (event) {
+                event.preventDefault();
+            }
+            
+            // Show confirmation dialog
+            if (!confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                return;
+            }
+            
+            try {
+                console.log('Attempting logout via API...');
+                
+                const response = await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('Logout successful:', result);
+                    
+                    // Clear any local storage or session storage if needed
+                    localStorage.clear();
+                    sessionStorage.clear();
+                    
+                    // Clear all cookies on client side
+                    document.cookie.split(";").forEach(function(c) { 
+                        document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+                    });
+                    
+                    // Show success message briefly
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-success position-fixed top-0 start-50 translate-middle-x mt-3';
+                    alertDiv.style.zIndex = '9999';
+                    alertDiv.innerHTML = `
+                        <i class="fas fa-check-circle me-2"></i>
+                        ${result.message}
+                    `;
+                    document.body.appendChild(alertDiv);
+                    
+                    // Redirect after short delay với force reload
+                    setTimeout(() => {
+                        // Clear browser cache and force reload
+                        window.location.replace('/Login');
+                    }, 1500);
+                    
+                } else {
+                    console.error('Logout failed:', response.status);
+                    // Fallback to page logout
+                    window.location.href = '/Logout';
+                }
+            } catch (error) {
+                console.error('Error during logout:', error);
+                // Fallback to page logout
+                window.location.href = '/Logout';
+            }
+        }
+
+        // Handle logout link click
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoutLink = document.querySelector('a[href="/Logout"]');
+            if (logoutLink) {
+                logoutLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logoutUser();
+                });
+            }
+        });
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html> 

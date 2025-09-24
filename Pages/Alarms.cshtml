@@ -1,0 +1,83 @@
+@page
+@model PM5320Manager.Pages.AlarmsModel
+@{
+    ViewData["Title"] = "Cảnh báo - PM5320 Manager";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Cảnh báo hệ thống
+                    </h5>
+                    <div>
+                        <button class="btn btn-light btn-sm me-2" onclick="refreshAlarms()">
+                            <i class="fas fa-sync-alt me-1"></i>
+                            Làm mới
+                        </button>
+                        <button class="btn btn-light btn-sm" onclick="showAlarmHistory()">
+                            <i class="fas fa-history me-1"></i>
+                            Lịch sử
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <div id="alarms-container">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary me-2" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            Đang tải cảnh báo...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alarm History Modal -->
+<div class="modal fade" id="alarmHistoryModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-history me-2"></i>
+                    Lịch sử cảnh báo
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Từ ngày</label>
+                        <input type="date" class="form-control" id="fromDate" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Đến ngày</label>
+                        <input type="date" class="form-control" id="toDate" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">&nbsp;</label>
+                        <button class="btn btn-primary d-block" onclick="loadAlarmHistory()">
+                            <i class="fas fa-search me-1"></i>
+                            Tìm kiếm
+                        </button>
+                    </div>
+                </div>
+                <div id="alarm-history-container">
+                    <!-- Alarm history will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/alarms.js"></script>
+} 

@@ -1,0 +1,154 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Quản trị hệ thống - PM5320 Manager";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cogs me-2"></i>
+                        Quản trị hệ thống
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-map-marker-alt fa-3x text-primary"></i>
+                                    </div>
+                                    <h5 class="card-title">Quản lý khu vực</h5>
+                                    <p class="card-text text-muted">Quản lý các khu vực và phân loại thiết bị</p>
+                                    <a href="/admin/Areas" class="btn btn-primary">
+                                        <i class="fas fa-arrow-right me-1"></i>
+                                        Truy cập
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-microchip fa-3x text-success"></i>
+                                    </div>
+                                    <h5 class="card-title">Quản lý thiết bị</h5>
+                                    <p class="card-text text-muted">Cấu hình và quản lý các thiết bị Modbus</p>
+                                    <a href="/admin/Devices" class="btn btn-success">
+                                        <i class="fas fa-arrow-right me-1"></i>
+                                        Truy cập
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-cogs fa-3x text-info"></i>
+                                    </div>
+                                    <h5 class="card-title">Quản lý tham số</h5>
+                                    <p class="card-text text-muted">Cấu hình các tham số đọc từ thiết bị</p>
+                                    <a href="/admin/DeviceParameters" class="btn btn-info">
+                                        <i class="fas fa-arrow-right me-1"></i>
+                                        Truy cập
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-database fa-3x text-warning"></i>
+                                    </div>
+                                    <h5 class="card-title">Quản lý dữ liệu</h5>
+                                    <p class="card-text text-muted">Xem và quản lý dữ liệu đọc từ thiết bị</p>
+                                    <a href="/admin/DeviceReadings" class="btn btn-warning">
+                                        <i class="fas fa-arrow-right me-1"></i>
+                                        Truy cập
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-users fa-3x text-secondary"></i>
+                                    </div>
+                                    <h5 class="card-title">Quản lý người dùng</h5>
+                                    <p class="card-text text-muted">Quản lý tài khoản và phân quyền</p>
+                                    <a href="/Users" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-right me-1"></i>
+                                        Truy cập
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-chart-line fa-3x text-danger"></i>
+                                    </div>
+                                    <h5 class="card-title">Thống kê năng lượng</h5>
+                                    <p class="card-text text-muted">Xem báo cáo và thống kê năng lượng</p>
+                                    <a href="/statistic" class="btn btn-danger">
+                                        <i class="fas fa-arrow-right me-1"></i>
+                                        Truy cập
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-tachometer-alt fa-3x text-dark"></i>
+                                    </div>
+                                    <h5 class="card-title">Dashboard</h5>
+                                    <p class="card-text text-muted">Bảng điều khiển chính</p>
+                                    <a href="/" class="btn btn-dark">
+                                        <i class="fas fa-arrow-right me-1"></i>
+                                        Truy cập
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-sign-out-alt fa-3x text-muted"></i>
+                                    </div>
+                                    <h5 class="card-title">Đăng xuất</h5>
+                                    <p class="card-text text-muted">Thoát khỏi hệ thống</p>
+                                    <a href="/Logout" class="btn btn-outline-secondary">
+                                        <i class="fas fa-sign-out-alt me-1"></i>
+                                        Đăng xuất
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> 

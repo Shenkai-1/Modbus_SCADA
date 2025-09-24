@@ -1,0 +1,648 @@
+@page
+@model PM5320Manager.Pages.StatisticsModel
+@{
+    ViewData["Title"] = "Thống kê năng lượng - SCADA";
+}
+
+<div class="statistics-container">
+    <!-- Header Section -->
+    <div class="statistics-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="statistics-title">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Thống kê năng lượng SCADA
+                    </h1>
+                    <p class="statistics-subtitle">Giám sát và phân tích dữ liệu năng lượng theo thời gian thực</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="time-display">
+                        <div class="current-time" id="currentTime"></div>
+                        <div class="current-date" id="currentDate"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label">Thời gian bắt đầu</label>
+                            <input type="datetime-local" class="form-control" id="startTime">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Thời gian kết thúc</label>
+                            <input type="datetime-local" class="form-control" id="endTime">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Khu vực</label>
+                            <select class="form-select" id="areaSelect">
+                                <option value="">Tất cả khu vực</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Đơn vị thời gian</label>
+                            <select class="form-select" id="timeUnit">
+                                <option value="Hour">Giờ</option>
+                                <option value="Day" selected>Ngày</option>
+                                <option value="Month">Tháng</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary w-100" onclick="loadStatistics()">
+                                <i class="fas fa-refresh me-2"></i>Cập nhật
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Statistics Content -->
+    <div class="statistics-content">
+        <div class="container-fluid">
+            <!-- Overview Cards -->
+            <div class="row mb-4">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="overview-card bg-primary">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h5 class="card-title text-white mb-0" id="totalEnergy">0.00</h5>
+                                    <p class="card-text text-white-50">Tổng năng lượng (kWh)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="overview-card bg-success">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h5 class="card-title text-white mb-0" id="avgPower">0.00</h5>
+                                    <p class="card-text text-white-50">Công suất TB (kW)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="overview-card bg-warning">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h5 class="card-title text-white mb-0" id="peakPower">0.00</h5>
+                                    <p class="card-text text-white-50">Công suất đỉnh (kW)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="overview-card bg-info">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-box">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h5 class="card-title text-white mb-0" id="efficiency">0.00</h5>
+                                    <p class="card-text text-white-50">Hiệu suất (%)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row mb-4">
+                <!-- Energy Trend Chart -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-line-chart me-2"></i>
+                                Xu hướng năng lượng
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="energyTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area Comparison Chart -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-pie-chart me-2"></i>
+                                So sánh khu vực
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="areaComparisonChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Power Analysis Row -->
+            <div class="row mb-4">
+                <!-- Real-time Power Chart -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-bolt me-2"></i>
+                                Công suất theo thời gian thực
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="realtimePowerChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Area Ranking -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-trophy me-2"></i>
+                                Bảng xếp hạng khu vực
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Khu vực</th>
+                                            <th>Tiêu thụ (kWh)</th>
+                                            <th>Hiệu suất</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="areaRankingTable">
+                                        <!-- Data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Device Status Grid -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-desktop me-2"></i>
+                                Trạng thái thiết bị theo khu vực
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="deviceStatusGrid" class="row">
+                                <!-- Device status cards will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    let energyTrendChart, areaComparisonChart, realtimePowerChart;
+    let currentData = {
+        energyStatistics: [],
+        areaRanking: [],
+        deviceStatus: []
+    };
+
+    $(document).ready(function() {
+        initializeCharts();
+        setupDefaultTimeRange();
+        loadAreas();
+        loadStatistics();
+        startRealTimeUpdates();
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    });
+
+    function initializeCharts() {
+        // Energy Trend Chart
+        const energyCtx = document.getElementById('energyTrendChart').getContext('2d');
+        energyTrendChart = new Chart(energyCtx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Năng lượng (kWh)',
+                    data: [],
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Năng lượng (kWh)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Area Comparison Chart
+        const areaCtx = document.getElementById('areaComparisonChart').getContext('2d');
+        areaComparisonChart = new Chart(areaCtx, {
+            type: 'doughnut',
+            data: {
+                labels: [],
+                datasets: [{
+                    data: [],
+                    backgroundColor: [
+                        '#0d6efd', '#198754', '#ffc107', '#dc3545',
+                        '#6f42c1', '#fd7e14', '#20c997', '#6c757d'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        // Real-time Power Chart
+        const powerCtx = document.getElementById('realtimePowerChart').getContext('2d');
+        realtimePowerChart = new Chart(powerCtx, {
+            type: 'bar',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Công suất (kW)',
+                    data: [],
+                    backgroundColor: '#198754'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Công suất (kW)'
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    function setupDefaultTimeRange() {
+        const now = new Date();
+        const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+        
+        document.getElementById('startTime').value = yesterday.toISOString().slice(0, 16);
+        document.getElementById('endTime').value = now.toISOString().slice(0, 16);
+    }
+
+    function loadAreas() {
+        $.ajax({
+            url: '/api/Area',
+            method: 'GET',
+            success: function(areas) {
+                const select = $('#areaSelect');
+                select.empty().append('<option value="">Tất cả khu vực</option>');
+                areas.forEach(area => {
+                    select.append(`<option value="${area.name}">${area.name}</option>`);
+                });
+            },
+            error: function(error) {
+                console.error('Error loading areas:', error);
+            }
+        });
+    }
+
+    function loadStatistics() {
+        const startTime = $('#startTime').val();
+        const endTime = $('#endTime').val();
+        const area = $('#areaSelect').val();
+        const timeUnit = $('#timeUnit').val();
+
+        if (!startTime || !endTime) {
+            alert('Vui lòng chọn thời gian bắt đầu và kết thúc');
+            return;
+        }
+
+        // Load energy statistics
+        loadEnergyStatistics(startTime, endTime, area, timeUnit);
+        
+        // Load area ranking
+        loadAreaRanking(startTime, endTime, timeUnit);
+        
+        // Load device status
+        loadDeviceStatus();
+    }
+
+    function loadEnergyStatistics(startTime, endTime, area, timeUnit) {
+        const params = new URLSearchParams({
+            startTime: startTime,
+            endTime: endTime,
+            timeUnit: timeUnit
+        });
+
+        if (area) {
+            params.append('area', area);
+        }
+
+        $.ajax({
+            url: `/api/EnergyStatistics/statistics?${params.toString()}`,
+            method: 'GET',
+            success: function(data) {
+                currentData.energyStatistics = data;
+                updateEnergyTrendChart(data);
+                updateOverviewCards(data);
+                updateAreaComparisonChart(data);
+            },
+            error: function(error) {
+                console.error('Error loading energy statistics:', error);
+            }
+        });
+    }
+
+    function loadAreaRanking(startTime, endTime, timeUnit) {
+        const params = new URLSearchParams({
+            startTime: startTime,
+            endTime: endTime,
+            timeUnit: timeUnit
+        });
+
+        $.ajax({
+            url: `/api/EnergyStatistics/area-ranking?${params.toString()}`,
+            method: 'GET',
+            success: function(data) {
+                currentData.areaRanking = data;
+                updateAreaRankingTable(data);
+            },
+            error: function(error) {
+                console.error('Error loading area ranking:', error);
+            }
+        });
+    }
+
+    function loadDeviceStatus() {
+        $.ajax({
+            url: '/api/Devices',
+            method: 'GET',
+            success: function(devices) {
+                updateDeviceStatusGrid(devices);
+            },
+            error: function(error) {
+                console.error('Error loading device status:', error);
+            }
+        });
+    }
+
+    function updateEnergyTrendChart(data) {
+        const labels = data.map(item => new Date(item.timestamp).toLocaleDateString());
+        const energyData = data.map(item => item.totalEnergy || 0);
+
+        energyTrendChart.data.labels = labels;
+        energyTrendChart.data.datasets[0].data = energyData;
+        energyTrendChart.update();
+    }
+
+    function updateOverviewCards(data) {
+        const totalEnergy = data.reduce((sum, item) => sum + (item.totalEnergy || 0), 0);
+        const avgPower = data.length > 0 ? data.reduce((sum, item) => sum + (item.averagePower || 0), 0) / data.length : 0;
+        const peakPower = Math.max(...data.map(item => item.peakPower || 0));
+        const efficiency = data.length > 0 ? data.reduce((sum, item) => sum + (item.efficiency || 0), 0) / data.length : 0;
+
+        $('#totalEnergy').text(totalEnergy.toFixed(2));
+        $('#avgPower').text(avgPower.toFixed(2));
+        $('#peakPower').text(peakPower.toFixed(2));
+        $('#efficiency').text(efficiency.toFixed(1));
+    }
+
+    function updateAreaComparisonChart(data) {
+        // Group data by area
+        const areaData = {};
+        data.forEach(item => {
+            if (!areaData[item.area]) {
+                areaData[item.area] = 0;
+            }
+            areaData[item.area] += item.totalEnergy || 0;
+        });
+
+        const labels = Object.keys(areaData);
+        const values = Object.values(areaData);
+
+        areaComparisonChart.data.labels = labels;
+        areaComparisonChart.data.datasets[0].data = values;
+        areaComparisonChart.update();
+    }
+
+    function updateAreaRankingTable(data) {
+        const tbody = $('#areaRankingTable');
+        tbody.empty();
+
+        data.forEach((item, index) => {
+            const badge = index < 3 ? `<i class="fas fa-medal text-warning"></i>` : '';
+            tbody.append(`
+                <tr>
+                    <td>${badge} ${index + 1}</td>
+                    <td>${item.area}</td>
+                    <td>${(item.totalEnergy || 0).toFixed(2)}</td>
+                    <td>${(item.efficiency || 0).toFixed(1)}%</td>
+                </tr>
+            `);
+        });
+    }
+
+    function updateDeviceStatusGrid(devices) {
+        const grid = $('#deviceStatusGrid');
+        grid.empty();
+
+        // Group devices by area
+        const devicesByArea = {};
+        devices.forEach(device => {
+            const areaName = device.areaName || 'Chưa phân khu vực';
+            if (!devicesByArea[areaName]) {
+                devicesByArea[areaName] = [];
+            }
+            devicesByArea[areaName].push(device);
+        });
+
+        Object.keys(devicesByArea).forEach(areaName => {
+            const areaDevices = devicesByArea[areaName];
+            const activeDevices = areaDevices.filter(d => d.isActive).length;
+            
+            grid.append(`
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+                    <div class="card device-status-card">
+                        <div class="card-body">
+                            <h6 class="card-title">${areaName}</h6>
+                            <div class="device-count">
+                                <span class="active">${activeDevices}</span> / 
+                                <span class="total">${areaDevices.length}</span>
+                            </div>
+                            <div class="progress mt-2" style="height: 6px;">
+                                <div class="progress-bar" style="width: ${(activeDevices/areaDevices.length)*100}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `);
+        });
+    }
+
+    function startRealTimeUpdates() {
+        // Update every 30 seconds
+        setInterval(() => {
+            loadStatistics();
+        }, 30000);
+    }
+
+    function updateDateTime() {
+        const now = new Date();
+        document.getElementById('currentTime').textContent = now.toLocaleTimeString();
+        document.getElementById('currentDate').textContent = now.toLocaleDateString();
+    }
+</script>
+
+<style>
+    .statistics-container {
+        background-color: #f8f9fa;
+        min-height: 100vh;
+    }
+
+    .statistics-header {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        color: white;
+        padding: 2rem 0;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .statistics-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .statistics-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    .time-display {
+        text-align: right;
+    }
+
+    .current-time {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+
+    .current-date {
+        font-size: 1rem;
+        opacity: 0.8;
+    }
+
+    .control-panel {
+        padding: 1rem 0;
+    }
+
+    .statistics-content {
+        padding: 1rem 0 2rem 0;
+    }
+
+    .overview-card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .chart-card {
+        border: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-radius: 10px;
+    }
+
+    .chart-card .card-body {
+        height: 300px;
+        position: relative;
+    }
+
+    .device-status-card {
+        border: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        transition: transform 0.2s ease;
+    }
+
+    .device-status-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .device-count {
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .device-count .active {
+        color: #198754;
+    }
+
+    .device-count .total {
+        color: #6c757d;
+    }
+
+</style>

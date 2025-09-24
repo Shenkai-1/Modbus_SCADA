@@ -1,0 +1,566 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>PM5320Manager</name>
+    </assembly>
+    <members>
+        <member name="M:PM5320Manager.Controllers.AuthController.HasAdmin">
+            <summary>
+            Kiểm tra xem có Admin nào trong hệ thống không
+            </summary>
+            <returns>True nếu có Admin</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.AuthController.CreateFirstAdmin(PM5320Manager.Models.DTOs.RegisterDto)">
+            <summary>
+            Tạo Admin đầu tiên (chỉ khi không có Admin nào)
+            </summary>
+            <param name="registerDto">Thông tin đăng ký</param>
+            <returns>Kết quả tạo Admin</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceConnectionController.CreateServiceInstance">
+            <summary>
+            Tạo service instance riêng cho mỗi request
+            </summary>
+            <returns>PM5320Service instance</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceConnectionController.TestConnection(System.Int32)">
+            <summary>
+            Test kết nối tới thiết bị
+            </summary>
+            <param name="deviceId">ID thiết bị</param>
+            <returns>Kết quả test kết nối</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceConnectionController.TestCustomConnection(PM5320Manager.Controllers.DeviceConnectionTestRequest)">
+            <summary>
+            Test kết nối với cấu hình tùy chỉnh
+            </summary>
+            <param name="request">Thông tin kết nối</param>
+            <returns>Kết quả test kết nối</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceConnectionController.UpdateDeviceConfig(System.Int32,PM5320Manager.Controllers.DeviceConfigUpdateRequest)">
+            <summary>
+            Cập nhật cấu hình thiết bị
+            </summary>
+            <param name="deviceId">ID thiết bị</param>
+            <param name="request">Thông tin cấu hình mới</param>
+            <returns>Kết quả cập nhật</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceConnectionController.GetConnectionStatus">
+            <summary>
+            Lấy trạng thái kết nối của tất cả thiết bị
+            </summary>
+            <returns>Danh sách trạng thái thiết bị</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceConnectionController.GetDeviceConnectionStatus(System.Int32)">
+            <summary>
+            Lấy trạng thái kết nối của thiết bị cụ thể
+            </summary>
+            <param name="deviceId">ID thiết bị</param>
+            <returns>Trạng thái kết nối</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceParametersController.GetDeviceParameters">
+            <summary>
+            Lấy danh sách tất cả tham số thiết bị
+            </summary>
+            <returns>Danh sách tham số thiết bị</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceParametersController.GetDeviceParameter(System.Int32)">
+            <summary>
+            Lấy thông tin tham số thiết bị theo ID
+            </summary>
+            <param name="id">ID của tham số</param>
+            <returns>Thông tin tham số</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceParametersController.GetActiveParameters">
+            <summary>
+            Lấy danh sách tham số active
+            </summary>
+            <returns>Danh sách tham số đang hoạt động</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceParametersController.CreateDeviceParameter(PM5320Manager.Models.DTOs.DeviceParameterCreateDto)">
+            <summary>
+            Tạo tham số thiết bị mới
+            </summary>
+            <param name="parameterDto">Thông tin tham số</param>
+            <returns>Thông tin tham số đã tạo</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceParametersController.UpdateDeviceParameter(System.Int32,PM5320Manager.Models.DTOs.DeviceParameterUpdateDto)">
+            <summary>
+            Cập nhật thông tin tham số thiết bị
+            </summary>
+            <param name="id">ID của tham số</param>
+            <param name="parameterDto">Thông tin tham số cần cập nhật</param>
+            <returns>Kết quả cập nhật</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceParametersController.DeleteDeviceParameter(System.Int32)">
+            <summary>
+            Xóa tham số thiết bị
+            </summary>
+            <param name="id">ID của tham số</param>
+            <returns>Kết quả xóa</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceParametersController.ToggleParameterActive(System.Int32,System.Boolean)">
+            <summary>
+            Kích hoạt/vô hiệu hóa tham số
+            </summary>
+            <param name="id">ID của tham số</param>
+            <param name="isActive">Trạng thái kích hoạt</param>
+            <returns>Kết quả thay đổi trạng thái</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.CreateServiceInstance">
+            <summary>
+            Tạo service instance riêng cho mỗi request
+            </summary>
+            <returns>PM5320Service instance</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.CheckDeviceConnection(System.Int32)">
+            <summary>
+            Kiểm tra trạng thái kết nối thiết bị
+            </summary>
+            <param name="deviceId">ID thiết bị</param>
+            <returns>Trạng thái kết nối</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.GetDeviceReadings(PM5320Manager.Models.DTOs.DeviceReadingQueryDto)">
+            <summary>
+            Lấy danh sách dữ liệu đọc từ thiết bị với phân trang và kiểm tra kết nối
+            </summary>
+            <param name="query">Tham số truy vấn</param>
+            <returns>Danh sách dữ liệu đọc với trạng thái kết nối</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.GetDeviceReading(System.Int32)">
+            <summary>
+            Lấy dữ liệu đọc theo ID với kiểm tra kết nối
+            </summary>
+            <param name="id">ID của dữ liệu đọc</param>
+            <returns>Thông tin dữ liệu đọc</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.GetCurrentValues">
+            <summary>
+            Lấy giá trị hiện tại của tất cả thiết bị với kiểm tra kết nối
+            </summary>
+            <returns>Danh sách giá trị hiện tại của thiết bị</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.GetCurrentValuesByDevice(System.Int32)">
+            <summary>
+            Lấy giá trị hiện tại của thiết bị theo ID với kiểm tra kết nối
+            </summary>
+            <param name="deviceId">ID của thiết bị</param>
+            <returns>Giá trị hiện tại của thiết bị</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.CreateDeviceReading(PM5320Manager.Models.DTOs.DeviceReadingCreateDto)">
+            <summary>
+            Thêm dữ liệu đọc mới với kiểm tra kết nối
+            </summary>
+            <param name="readingDto">Thông tin dữ liệu đọc</param>
+            <returns>Dữ liệu đọc đã tạo</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.CleanupOldReadings(System.Int32)">
+            <summary>
+            Xóa dữ liệu đọc cũ
+            </summary>
+            <param name="olderThanDays">Xóa dữ liệu cũ hơn số ngày</param>
+            <returns>Số lượng record đã xóa</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.GetDeviceAllData(System.Int32)">
+            <summary>
+            Lấy dữ liệu hiện tại của một thiết bị theo DeviceID (không bao gồm lịch sử để tối ưu hiệu suất)
+            </summary>
+            <param name="deviceId">ID của thiết bị</param>
+            <returns>Dữ liệu hiện tại của thiết bị bao gồm tất cả parameter</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.GetDeviceHistory(System.Int32,System.Int32)">
+            <summary>
+            Lấy lịch sử dữ liệu của thiết bị (tối đa 100 record gần nhất)
+            </summary>
+            <param name="deviceId">ID của thiết bị</param>
+            <param name="limit">Số lượng record tối đa (mặc định: 100)</param>
+            <returns>Lịch sử dữ liệu của thiết bị</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.GetParameterData(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Lấy dữ liệu của một parameter cụ thể của thiết bị
+            </summary>
+            <param name="deviceId">ID của thiết bị</param>
+            <param name="parameterId">ID của parameter</param>
+            <param name="limit">Số lượng record tối đa (mặc định: 50)</param>
+            <returns>Dữ liệu của parameter</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.GetDeviceStats(System.Int32)">
+            <summary>
+            Lấy thống kê dữ liệu của thiết bị
+            </summary>
+            <param name="deviceId">ID của thiết bị</param>
+            <returns>Thống kê dữ liệu</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.TestRegister(System.Int32,System.UInt16)">
+            <summary>
+            Test đọc register cụ thể
+            </summary>
+            <param name="deviceId">ID thiết bị</param>
+            <param name="registerAddress">Địa chỉ register</param>
+            <returns>Giá trị register</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.ReadSpecificRegister(PM5320Manager.Services.IPM5320Service,System.UInt16)">
+            <summary>
+            Đọc register cụ thể từ thiết bị
+            </summary>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.ReadModbusRegisters(System.Net.Sockets.NetworkStream,System.UInt16,System.Byte)">
+            <summary>
+            Đọc Modbus registers
+            </summary>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DeviceReadingsController.ConvertRegistersToFloat(System.UInt16,System.UInt16)">
+            <summary>
+            Chuyển đổi 2 registers thành float
+            </summary>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.GetDevices">
+            <summary>
+            Lấy danh sách tất cả thiết bị
+            </summary>
+            <returns>Danh sách thiết bị</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.GetDevicesByArea(System.Int32)">
+            <summary>
+            Lấy danh sách thiết bị theo khu vực
+            </summary>
+            <param name="areaId">ID của khu vực</param>
+            <returns>Danh sách thiết bị trong khu vực</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.GetDevice(System.Int32)">
+            <summary>
+            Lấy thông tin thiết bị theo ID
+            </summary>
+            <param name="id">ID của thiết bị</param>
+            <returns>Thông tin thiết bị</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.GetDeviceWithReadings(System.Int32)">
+            <summary>
+            Lấy thông tin thiết bị với dữ liệu đọc mới nhất
+            </summary>
+            <param name="id">ID của thiết bị</param>
+            <returns>Thông tin thiết bị và dữ liệu mới nhất</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.CreateDevice(PM5320Manager.Models.DTOs.DeviceCreateDto)">
+            <summary>
+            Tạo thiết bị mới
+            </summary>
+            <param name="deviceDto">Thông tin thiết bị</param>
+            <returns>Thông tin thiết bị đã tạo</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.UpdateDevice(System.Int32,PM5320Manager.Models.DTOs.DeviceUpdateDto)">
+            <summary>
+            Cập nhật thông tin thiết bị
+            </summary>
+            <param name="id">ID của thiết bị</param>
+            <param name="deviceDto">Thông tin thiết bị cần cập nhật</param>
+            <returns>Thông tin thiết bị đã cập nhật</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.ToggleDeviceActive(System.Int32,System.Boolean)">
+            <summary>
+            Kích hoạt/vô hiệu hóa thiết bị
+            </summary>
+            <param name="id">ID của thiết bị</param>
+            <param name="isActive">Trạng thái kích hoạt</param>
+            <returns>Kết quả thay đổi trạng thái</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.DeleteDevice(System.Int32)">
+            <summary>
+            Xóa thiết bị
+            </summary>
+            <param name="id">ID của thiết bị cần xóa</param>
+            <returns>Kết quả xóa thiết bị</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.GetDevicesByArea(System.String)">
+            <summary>
+            Lấy danh sách thiết bị theo khu vực
+            </summary>
+            <param name="area">Tên khu vực</param>
+            <returns>Danh sách thiết bị trong khu vực</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.GetAreaStatistics">
+            <summary>
+            Lấy thống kê tổng quan về thiết bị theo khu vực
+            </summary>
+            <returns>Thống kê thiết bị theo khu vực</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.GetAllAreas">
+            <summary>
+            Lấy danh sách tất cả khu vực
+            </summary>
+            <returns>Danh sách khu vực</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.UpdateDeviceArea(PM5320Manager.Models.DTOs.DeviceAreaUpdateDto)">
+            <summary>
+            Cập nhật khu vực cho thiết bị
+            </summary>
+            <param name="request">Thông tin cập nhật khu vực</param>
+            <returns>Kết quả cập nhật</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.DevicesController.UpdateDeviceAreasBatch(System.Collections.Generic.List{PM5320Manager.Models.DTOs.DeviceAreaUpdateDto})">
+            <summary>
+            Cập nhật khu vực cho nhiều thiết bị
+            </summary>
+            <param name="requests">Danh sách cập nhật khu vực</param>
+            <returns>Kết quả cập nhật</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetEnergyStatistics(System.DateTime,System.DateTime,System.String,System.Nullable{System.Int32},System.String,System.Boolean)">
+            <summary>
+            Lấy thống kê điện năng cho thiết bị hoặc khu vực
+            </summary>
+            <param name="startTime">Thời gian bắt đầu</param>
+            <param name="endTime">Thời gian kết thúc</param>
+            <param name="timeUnit">Đơn vị thời gian</param>
+            <param name="deviceId">ID thiết bị (tùy chọn)</param>
+            <param name="area">Khu vực (tùy chọn)</param>
+            <param name="includeInactiveDevices">Bao gồm thiết bị không hoạt động</param>
+            <returns>Danh sách thống kê điện năng</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.CompareAreas(System.String,System.String,System.DateTime,System.DateTime,System.String)">
+            <summary>
+            So sánh tiêu thụ điện năng giữa hai khu vực
+            </summary>
+            <param name="area1">Khu vực thứ nhất</param>
+            <param name="area2">Khu vực thứ hai</param>
+            <param name="startTime">Thời gian bắt đầu</param>
+            <param name="endTime">Thời gian kết thúc</param>
+            <param name="timeUnit">Đơn vị thời gian</param>
+            <returns>Kết quả so sánh</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetTimeSeriesEnergy(System.DateTime,System.DateTime,System.String,System.Nullable{System.Int32},System.String,System.Nullable{System.Int32})">
+            <summary>
+            Lấy dữ liệu chuỗi thời gian cho điện năng
+            </summary>
+            <param name="startTime">Thời gian bắt đầu</param>
+            <param name="endTime">Thời gian kết thúc</param>
+            <param name="timeUnit">Đơn vị thời gian</param>
+            <param name="deviceId">ID thiết bị (tùy chọn)</param>
+            <param name="area">Khu vực (tùy chọn)</param>
+            <param name="limit">Giới hạn số điểm dữ liệu</param>
+            <returns>Dữ liệu chuỗi thời gian</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetTotalEnergy(System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            Tính tổng điện năng tiêu thụ cho thiết bị
+            </summary>
+            <param name="deviceId">ID thiết bị</param>
+            <param name="startTime">Thời gian bắt đầu</param>
+            <param name="endTime">Thời gian kết thúc</param>
+            <returns>Tổng điện năng tiêu thụ (kWh)</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetAveragePower(System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            Tính công suất trung bình cho thiết bị
+            </summary>
+            <param name="deviceId">ID thiết bị</param>
+            <param name="startTime">Thời gian bắt đầu</param>
+            <param name="endTime">Thời gian kết thúc</param>
+            <returns>Công suất trung bình (kW)</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetAvailableAreas">
+            <summary>
+            Lấy danh sách các khu vực có sẵn
+            </summary>
+            <returns>Danh sách khu vực</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetHourlyStatistics(System.Nullable{System.Int32},System.String,System.Nullable{System.DateTime})">
+            <summary>
+            Lấy thống kê điện năng theo giờ
+            </summary>
+            <param name="deviceId">ID thiết bị (tùy chọn)</param>
+            <param name="area">Khu vực (tùy chọn)</param>
+            <param name="date">Ngày thống kê</param>
+            <returns>Thống kê theo giờ</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetDailyStatistics(System.Nullable{System.Int32},System.String,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            Lấy thống kê điện năng theo ngày
+            </summary>
+            <param name="deviceId">ID thiết bị (tùy chọn)</param>
+            <param name="area">Khu vực (tùy chọn)</param>
+            <param name="startDate">Ngày bắt đầu</param>
+            <param name="endDate">Ngày kết thúc</param>
+            <returns>Thống kê theo ngày</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetMonthlyStatistics(System.Nullable{System.Int32},System.String,System.Nullable{System.Int32})">
+            <summary>
+            Lấy thống kê điện năng theo tháng
+            </summary>
+            <param name="deviceId">ID thiết bị (tùy chọn)</param>
+            <param name="area">Khu vực (tùy chọn)</param>
+            <param name="year">Năm thống kê</param>
+            <returns>Thống kê theo tháng</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.CompareAllAreas(System.DateTime,System.DateTime,System.String)">
+            <summary>
+            So sánh điện năng giữa tất cả các khu vực
+            </summary>
+            <param name="startTime">Thời gian bắt đầu</param>
+            <param name="endTime">Thời gian kết thúc</param>
+            <param name="timeUnit">Đơn vị thời gian</param>
+            <returns>So sánh điện năng giữa các khu vực</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetAreaRanking(System.DateTime,System.DateTime,System.String)">
+            <summary>
+            Lấy bảng xếp hạng tiêu thụ điện năng theo khu vực
+            </summary>
+            <param name="startTime">Thời gian bắt đầu</param>
+            <param name="endTime">Thời gian kết thúc</param>
+            <param name="timeUnit">Đơn vị thời gian</param>
+            <returns>Bảng xếp hạng khu vực theo tiêu thụ điện năng</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.EnergyStatisticsController.GetAreaEnergyDetails(System.DateTime,System.DateTime,System.String)">
+            <summary>
+            Lấy thống kê điện năng theo khu vực với chi tiết thiết bị
+            </summary>
+            <param name="startTime">Thời gian bắt đầu</param>
+            <param name="endTime">Thời gian kết thúc</param>
+            <param name="timeUnit">Đơn vị thời gian</param>
+            <returns>Thống kê điện năng theo khu vực</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.UserInfoController.GetCurrentUser">
+            <summary>
+            Lấy thông tin user hiện tại
+            </summary>
+            <returns>Thông tin user</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.UserInfoController.IsAdmin">
+            <summary>
+            Kiểm tra quyền Admin
+            </summary>
+            <returns>True nếu là Admin</returns>
+        </member>
+        <member name="M:PM5320Manager.Controllers.UserInfoController.CanAccess(System.String)">
+            <summary>
+            Kiểm tra quyền truy cập resource cụ thể
+            </summary>
+            <param name="resource">Tên resource (config, admin, etc.)</param>
+            <returns>True nếu có quyền</returns>
+        </member>
+        <member name="T:PM5320Manager.Migrations.AddUserTable">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddUserTable.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddUserTable.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddUserTable.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PM5320Manager.Migrations.AddProtocolToDevice">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddProtocolToDevice.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddProtocolToDevice.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddProtocolToDevice.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PM5320Manager.Migrations.AddAreaToDevice">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAreaToDevice.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAreaToDevice.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAreaToDevice.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PM5320Manager.Migrations.AddAreaTable">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAreaTable.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAreaTable.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAreaTable.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PM5320Manager.Migrations.UpdateDeviceAreaRelationship">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.UpdateDeviceAreaRelationship.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.UpdateDeviceAreaRelationship.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.UpdateDeviceAreaRelationship.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PM5320Manager.Migrations.AddAlarmFieldsToDeviceParameter">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAlarmFieldsToDeviceParameter.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAlarmFieldsToDeviceParameter.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAlarmFieldsToDeviceParameter.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PM5320Manager.Migrations.AddAlarmTable">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAlarmTable.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAlarmTable.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:PM5320Manager.Migrations.AddAlarmTable.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:PM5320Manager.Services.IMemoryManagerService">
+            <summary>
+            Service quản lý memory và performance cho ứng dụng PM5320
+            </summary>
+        </member>
+        <member name="T:PM5320Manager.Services.MemoryMonitorService">
+            <summary>
+            Background service để monitor và quản lý memory
+            </summary>
+        </member>
+        <member name="M:PM5320Manager.Services.IEnergyStatisticsService.GetEnergyStatisticsAsync(PM5320Manager.Models.DTOs.EnergyStatisticsRequest)">
+            <summary>
+            Lấy thống kê điện năng cho thiết bị hoặc khu vực
+            </summary>
+        </member>
+        <member name="M:PM5320Manager.Services.IEnergyStatisticsService.CompareAreasAsync(PM5320Manager.Models.DTOs.AreaComparisonRequest)">
+            <summary>
+            So sánh tiêu thụ điện năng giữa hai khu vực
+            </summary>
+        </member>
+        <member name="M:PM5320Manager.Services.IEnergyStatisticsService.GetTimeSeriesEnergyAsync(PM5320Manager.Models.DTOs.TimeSeriesRequest)">
+            <summary>
+            Lấy dữ liệu chuỗi thời gian cho điện năng
+            </summary>
+        </member>
+        <member name="M:PM5320Manager.Services.IEnergyStatisticsService.CalculateTotalEnergyAsync(System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            Tính tổng điện năng tiêu thụ
+            </summary>
+        </member>
+        <member name="M:PM5320Manager.Services.IEnergyStatisticsService.CalculateAveragePowerAsync(System.Int32,System.DateTime,System.DateTime)">
+            <summary>
+            Tính công suất trung bình
+            </summary>
+        </member>
+        <member name="M:PM5320Manager.Services.IEnergyStatisticsService.GetAvailableAreasAsync">
+            <summary>
+            Lấy danh sách các khu vực có sẵn
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,216 @@
+BÁO CÁO PHÂN TÍCH CHI TIẾT DỮ LIỆU MODBUS
+============================================================
+Thời gian: 2025-07-22 14:59:35
+Thiết bị: 192.168.1.107:502
+Slave ID: 255
+
+Register 3001: Voltage L1-N
+  Giá trị: 0.0052 V
+  Phương pháp: big_endian_>f
+  Raw registers: [15274, 5647]
+  Tất cả khả năng:
+    0.0052 (big_endian_>f)
+    0.0052 (little_swapped_<f)
+
+Register 3003: Voltage L2-N
+  Giá trị: 0.0055 V
+  Phương pháp: big_endian_>f
+  Raw registers: [15283, 59842]
+  Tất cả khả năng:
+    0.0055 (big_endian_>f)
+    -116.8501 (big_endian_<f)
+    -0.0000 (little_endian_>f)
+    -0.0000 (modbus_swapped_<f)
+    -116.8501 (little_swapped_>f)
+    0.0055 (little_swapped_<f)
+
+Register 3009: Voltage L3-N
+  Giá trị: 0.0052 V
+  Phương pháp: big_endian_>f
+  Raw registers: [15275, 34093]
+  Tất cả khả năng:
+    0.0052 (big_endian_>f)
+    0.0052 (little_swapped_<f)
+
+Register 3011: Voltage L1-L2
+  Giá trị: 4.0572 V
+  Phương pháp: big_endian_>f
+  Raw registers: [16513, 54372]
+  Tất cả khả năng:
+    4.0572 (big_endian_>f)
+    4.0572 (little_swapped_<f)
+
+Register 3013: Voltage L2-L3
+  Giá trị: 0.8361 V
+  Phương pháp: big_endian_>f
+  Raw registers: [16214, 2443]
+  Tất cả khả năng:
+    0.8361 (big_endian_>f)
+    0.8361 (little_swapped_<f)
+
+Register 3015: Voltage L3-L1
+  Giá trị: 4.8932 V
+  Phương pháp: big_endian_>f
+  Raw registers: [16540, 38255]
+  Tất cả khả năng:
+    4.8932 (big_endian_>f)
+    4.8932 (little_swapped_<f)
+
+Register 3017: Voltage L-L Avg
+  Giá trị: 4.8932 V
+  Phương pháp: big_endian_>f
+  Raw registers: [16540, 38255]
+  Tất cả khả năng:
+    4.8932 (big_endian_>f)
+    4.8932 (little_swapped_<f)
+
+Register 3019: Voltage L-N Avg
+  Giá trị: 328.7528 V
+  Phương pháp: big_endian_>f
+  Raw registers: [17316, 24667]
+  Tất cả khả năng:
+    328.7528 (big_endian_>f)
+    328.7528 (little_swapped_<f)
+
+Register 3021: Voltage L1-N (1s)
+  Giá trị: 329.1918 V
+  Phương pháp: big_endian_>f
+  Raw registers: [17316, 39054]
+  Tất cả khả năng:
+    329.1918 (big_endian_>f)
+    329.1918 (little_swapped_<f)
+
+Register 3023: Voltage L2-N (1s)
+  Giá trị: 329.0529 V
+  Phương pháp: big_endian_>f
+  Raw registers: [17316, 34502]
+  Tất cả khả năng:
+    329.0529 (big_endian_>f)
+    -17234.1309 (big_endian_<f)
+    -17234.1309 (little_swapped_>f)
+    329.0529 (little_swapped_<f)
+
+Register 3025: Voltage L3-N (1s)
+  Giá trị: 328.9992 V
+  Phương pháp: big_endian_>f
+  Raw registers: [17316, 32741]
+  Tất cả khả năng:
+    328.9992 (big_endian_>f)
+    nan (little_endian_<f)
+    nan (modbus_swapped_>f)
+    328.9992 (little_swapped_<f)
+
+Register 3035: Voltage L-N Avg (1s)
+  Giá trị: 202.4200 V
+  Phương pháp: big_endian_>f
+  Raw registers: [17226, 27523]
+  Tất cả khả năng:
+    202.4200 (big_endian_>f)
+    3203290.7500 (little_endian_>f)
+    3203290.7500 (modbus_swapped_<f)
+    202.4200 (little_swapped_<f)
+
+Register 3037: Current A
+  Giá trị: 0.0749 A
+  Phương pháp: big_endian_>f
+  Raw registers: [15769, 25025]
+  Tất cả khả năng:
+    0.0749 (big_endian_>f)
+    -14.0999 (big_endian_<f)
+    -14.0999 (little_swapped_>f)
+    0.0749 (little_swapped_<f)
+
+Register 3039: Current B
+  Giá trị: 0.0586 A
+  Phương pháp: big_endian_>f
+  Raw registers: [15727, 56113]
+  Tất cả khả năng:
+    0.0586 (big_endian_>f)
+    0.0000 (big_endian_<f)
+    0.0000 (little_swapped_>f)
+    0.0586 (little_swapped_<f)
+
+Register 3041: Current C
+  Giá trị: 0.0163 A
+  Phương pháp: big_endian_>f
+  Raw registers: [15493, 53407]
+  Tất cả khả năng:
+    0.0163 (big_endian_>f)
+    0.0163 (little_swapped_<f)
+
+Register 3043: Current N
+  Giá trị: 0.0749 A
+  Phương pháp: big_endian_>f
+  Raw registers: [15769, 25025]
+  Tất cả khả năng:
+    0.0749 (big_endian_>f)
+    -14.0999 (big_endian_<f)
+    -14.0999 (little_swapped_>f)
+    0.0749 (little_swapped_<f)
+
+Register 3045: Current Avg
+  Giá trị: 5.6130 A
+  Phương pháp: big_endian_>f
+  Raw registers: [16563, 40385]
+  Tất cả khả năng:
+    5.6130 (big_endian_>f)
+    -19.7125 (big_endian_<f)
+    -0.0000 (little_endian_>f)
+    -0.0000 (modbus_swapped_<f)
+    -19.7125 (little_swapped_>f)
+    5.6130 (little_swapped_<f)
+
+Register 3047: Current A (1s)
+  Giá trị: 0.6148 A
+  Phương pháp: big_endian_>f
+  Raw registers: [16157, 25214]
+  Tất cả khả năng:
+    0.6148 (big_endian_>f)
+    0.6148 (little_swapped_<f)
+
+Register 3049: Current B (1s)
+  Giá trị: 6.2278 A
+  Phương pháp: big_endian_>f
+  Raw registers: [16583, 19008]
+  Tất cả khả năng:
+    6.2278 (big_endian_>f)
+    3.1684 (big_endian_<f)
+    -49216.2891 (little_endian_>f)
+    3149873.7500 (little_endian_<f)
+    3149873.7500 (modbus_swapped_>f)
+    -49216.2891 (modbus_swapped_<f)
+    3.1684 (little_swapped_>f)
+    6.2278 (little_swapped_<f)
+
+Register 3075: Power Factor A
+  Giá trị: 0.0032 
+  Phương pháp: big_endian_>f
+  Raw registers: [15183, 61693]
+  Tất cả khả năng:
+    0.0032 (big_endian_>f)
+    3153981440.0000 (little_endian_>f)
+    3153981440.0000 (modbus_swapped_<f)
+    0.0032 (little_swapped_<f)
+
+Register 3077: Power Factor B
+  Giá trị: -0.1971 
+  Phương pháp: big_endian_>f
+  Raw registers: [48713, 52712]
+  Tất cả khả năng:
+    -0.1971 (big_endian_>f)
+    1563929.6250 (little_endian_>f)
+    -488098080.0000 (little_endian_<f)
+    -488098080.0000 (modbus_swapped_>f)
+    1563929.6250 (modbus_swapped_<f)
+    -0.1971 (little_swapped_<f)
+
+Register 3087: Frequency
+  Giá trị: 41.0620 Hz
+  Phương pháp: little_endian_<f
+  Raw registers: [16260, 16932]
+  Tất cả khả năng:
+    1.0333 (big_endian_>f)
+    41.0620 (little_endian_<f)
+    41.0620 (modbus_swapped_>f)
+    1.0333 (little_swapped_<f)
+

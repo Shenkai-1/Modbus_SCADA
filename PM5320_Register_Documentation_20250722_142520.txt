@@ -1,0 +1,112 @@
+================================================================================
+THIẾT BỊ SCHNEIDER ELECTRIC POWERLOGIC PM5320
+TÀI LIỆU REGISTER MODBUS
+================================================================================
+Thời gian tạo: 2025-07-22 14:25:20
+Địa chỉ thiết bị: 192.168.1.107:502
+Slave ID: 255
+================================================================================
+
+
+ĐIỆN ÁP (VOLTAGE)
+------------------------------------------------------------
+Địa chỉ  Tên                       Đơn vị   Giá trị      Mô tả                         
+------------------------------------------------------------
+3059     Reactive Power A          kVAr     -0.0006      Công suất phản kháng pha A    
+3061     Reactive Power B          kVAr     -0.0010      Công suất phản kháng pha B    
+3063     Reactive Power C          kVAr     -0.0010      Công suất phản kháng pha C    
+3067     Apparent Power A          kVA      -0.0010      Công suất biểu kiến pha A     
+3095     Reactive Energy Import    kVArh    N/A          Năng lượng phản kháng nhập    
+3097     Reactive Energy Export    kVArh    N/A          Năng lượng phản kháng xuất    
+------------------------------------------------------------
+
+CÔNG SUẤT (POWER)
+------------------------------------------------------------
+Địa chỉ  Tên                       Đơn vị   Giá trị      Mô tả                         
+------------------------------------------------------------
+3051     Active Power A            kW       6.8653       Công suất tác dụng pha A      
+3053     Active Power B            kW       -0.0002      Công suất tác dụng pha B      
+3055     Active Power C            kW       -0.0002      Công suất tác dụng pha C      
+3057     Active Power Total        kW       -0.0002      Công suất tác dụng tổng       
+3077     Power Factor B                     -0.1901      Hệ số công suất pha B         
+3081     Power Factor Total                 -1.7978      Hệ số công suất tổng          
+3093     Active Energy Export      kWh      N/A          Năng lượng tác dụng xuất      
+------------------------------------------------------------
+
+TẦN SỐ (FREQUENCY)
+------------------------------------------------------------
+Địa chỉ  Tên                       Đơn vị   Giá trị      Mô tả                         
+------------------------------------------------------------
+3089     Frequency (1s)            Hz       -1.7756      Tần số hệ thống (1 giây)      
+------------------------------------------------------------
+
+REGISTER KHÁC
+------------------------------------------------------------
+Địa chỉ  Tên                       Đơn vị   Giá trị      Mô tả                         
+------------------------------------------------------------
+3001     Register 3001                      0.0052       Dữ liệu float32               
+3003     Register 3003                      0.0055       Dữ liệu float32               
+3009     Register 3009                      0.0052       Dữ liệu float32               
+3011     Register 3011                      4.3013       Dữ liệu float32               
+3013     Register 3013                      1.0904       Dữ liệu float32               
+3015     Register 3015                      5.3917       Dữ liệu float32               
+3017     Register 3017                      5.3917       Dữ liệu float32               
+3019     Register 3019                      329.5434     Dữ liệu float32               
+3021     Register 3021                      329.5417     Dữ liệu float32               
+3023     Register 3023                      328.1801     Dữ liệu float32               
+3025     Register 3025                      329.0884     Dữ liệu float32               
+3027     Register 3027                      213.0070     Dữ liệu float32               
+3029     Register 3029                      204.1232     Dữ liệu float32               
+3031     Register 3031                      189.5858     Dữ liệu float32               
+3035     Register 3035                      202.2386     Dữ liệu float32               
+3037     Register 3037                      0.1383       Dữ liệu float32               
+3039     Register 3039                      0.1377       Dữ liệu float32               
+3041     Register 3041                      0.2760       Dữ liệu float32               
+3043     Register 3043                      0.2760       Dữ liệu float32               
+3045     Register 3045                      5.3246       Dữ liệu float32               
+3047     Register 3047                      0.9318       Dữ liệu float32               
+3049     Register 3049                      6.2564       Dữ liệu float32               
+3065     Register 3065                      0.0010       Dữ liệu float32               
+3069     Register 3069                      0.0011       Dữ liệu float32               
+3071     Register 3071                      0.0011       Dữ liệu float32               
+3073     Register 3073                      0.0010       Dữ liệu float32               
+3075     Register 3075                      0.0032       Dữ liệu float32               
+3079     Register 3079                      2.2109       Dữ liệu float32               
+3087     Register 3087                      1.0432       Dữ liệu float32               
+3091     Register 3091                      0.0034       Dữ liệu float32               
+------------------------------------------------------------
+
+
+THÔNG TIN KỸ THUẬT
+============================================================
+• Protocol: Modbus TCP
+• Port: 502
+• Data Type: Float32 (2 registers), UInt16 (1 register)
+• Byte Order: Big Endian, Little Endian, Modbus Swapped
+• Update Rate: 1 giây
+• Accuracy: ±0.1% cho điện áp và dòng điện
+• Range: 0-1000V cho điện áp, 0-2000A cho dòng điện
+
+
+HƯỚNG DẪN SỬ DỤNG
+============================================================
+1. Đọc giá trị: Sử dụng Modbus TCP client
+2. Function Code: 03 (Read Holding Registers)
+3. Địa chỉ: Sử dụng địa chỉ register trong bảng trên
+4. Số lượng register: 1 cho UInt16, 2 cho Float32
+5. Giải mã: Sử dụng byte order phù hợp
+
+
+VÍ DỤ CODE PYTHON
+============================================================
+from pymodbus.client import ModbusTcpClient
+import struct
+
+client = ModbusTcpClient('192.168.1.107', port=502)
+if client.connect():
+    # Đọc điện áp L1-N
+    rr = client.read_holding_registers(address=3035, count=2, slave=255)
+    if not rr.isError():
+        voltage = struct.unpack('>f', struct.pack('>HH', rr.registers[0], rr.registers[1]))[0]
+        print(f'Điện áp L1-N: {voltage:.2f} V')
+    client.close()

@@ -1,0 +1,38 @@
+Id,Name,Code,RegisterAddress,DataType,Unit,MinValue,MaxValue,DecimalPlaces,FunctionCode,IsActive,DisplayOrder,Description,AlarmMessage,EnableAlarm,HighAlarm,LowAlarm
+1,Điện áp L1-L2 (1s),VOLTAGE_L1L2_1S,3019,Float32,V,0.0,1000.0,4,FC03,1,1,Điện áp L1-L2 (1 giây),NULL,0,NULL,NULL
+2,Điện áp L2-L3 (1s),VOLTAGE_L2L3_1S,3021,Float32,V,0.0,1000.0,4,FC03,1,2,Điện áp L2-L3 (1 giây),NULL,0,NULL,NULL
+3,Điện áp L3-L1 (1s),VOLTAGE_L3L1_1S,3023,Float32,V,0.0,1000.0,4,FC03,1,3,Điện áp L3-L1 (1 giây),NULL,0,NULL,NULL
+4,Điện áp L-L trung bình,VOLTAGE_LL_AVG,3025,Float32,V,0.0,1000.0,4,FC03,1,4,Điện áp line to line trung bình,NULL,0,NULL,NULL
+5,Điện áp L1-N (1s),VOLTAGE_L1N_1S,3027,Float32,V,0.0,1000.0,4,FC03,1,5,Điện áp L1-N (1 giây),NULL,0,NULL,NULL
+6,Điện áp L2-N (1s),VOLTAGE_L2N_1S,3029,Float32,V,0.0,1000.0,4,FC03,1,6,Điện áp L2-N (1 giây),NULL,0,NULL,NULL
+7,Điện áp L3-N (1s),VOLTAGE_L3N_1S,3031,Float32,V,0.0,1000.0,4,FC03,1,7,Điện áp L3-N (1 giây),NULL,0,NULL,NULL
+8,Điện áp L-N trung bình,VOLTAGE_LN_AVG,3035,Float32,V,0.0,1000.0,4,FC03,1,8,Điện áp line to neutral trung bình,NULL,0,NULL,NULL
+9,Dòng điện pha A,CURRENT_A,2999,Float32,A,0.0,2000.0,4,FC03,1,9,Dòng điện pha A,NULL,0,NULL,NULL
+10,Dòng điện pha B,CURRENT_B,3001,Float32,A,0.0,2000.0,4,FC03,1,10,Dòng điện pha B,NULL,0,NULL,NULL
+11,Dòng điện pha C,CURRENT_C,3003,Float32,A,0.0,2000.0,4,FC03,1,11,Dòng điện pha C,NULL,0,NULL,NULL
+12,Dòng điện trung tính N,CURRENT_N,3005,Float32,A,0.0,2000.0,4,FC03,1,12,Dòng điện trung tính N,NULL,0,NULL,NULL
+13,Dòng điện G,CURRENT_G,3007,Float32,A,0.0,2000.0,4,FC03,1,13,Dòng điện G,NULL,0,NULL,NULL
+14,Dòng điện trung bình,CURRENT_AVG,3009,Float32,A,0.0,2000.0,4,FC03,1,14,Dòng điện trung bình 3 pha,NULL,0,NULL,NULL
+15,Hệ số công suất pha A,POWER_FACTOR_A,3077,Float32,,-1.0,1.0,4,FC03,1,15,Hệ số công suất pha A,NULL,0,NULL,NULL
+16,Hệ số công suất pha B,POWER_FACTOR_B,3079,Float32,,-1.0,1.0,4,FC03,1,16,Hệ số công suất pha B,NULL,0,NULL,NULL
+17,Hệ số công suất pha C,POWER_FACTOR_C,3081,Float32,,-1.0,1.0,4,FC03,1,17,Hệ số công suất pha C,NULL,0,NULL,NULL
+18,Tổng hệ số công suất,POWER_FACTOR_TOTAL,3083,Float32,,-1.0,1.0,4,FC03,1,18,Tổng hệ số công suất 3 pha,NULL,0,NULL,NULL
+19,Công suất tác dụng pha A,ACTIVE_POWER_A,3053,Float32,kW,-100000.0,100000.0,4,FC03,1,19,Công suất tác dụng pha A,NULL,0,NULL,NULL
+20,Công suất tác dụng pha B,ACTIVE_POWER_B,3055,Float32,kW,-100000.0,100000.0,4,FC03,1,20,Công suất tác dụng pha B,NULL,0,NULL,NULL
+21,Công suất tác dụng pha C,ACTIVE_POWER_C,3057,Float32,kW,-100000.0,100000.0,4,FC03,1,21,Công suất tác dụng pha C,NULL,0,NULL,NULL
+22,Tổng công suất tác dụng,ACTIVE_POWER_TOTAL,3057,Float32,kW,-100000.0,100000.0,4,FC03,1,27,Tổng công suất tác dụng 3 pha,NULL,0,NULL,NULL
+23,Công suất phản kháng pha A,REACTIVE_POWER_A,3059,Float32,kVAR,-100000.0,100000.0,4,FC03,1,28,Công suất phản kháng pha A,NULL,0,NULL,NULL
+24,Công suất phản kháng pha B,REACTIVE_POWER_B,3061,Float32,kVAR,-100000.0,100000.0,4,FC03,1,29,Công suất phản kháng pha B,NULL,0,NULL,NULL
+25,Công suất phản kháng pha C,REACTIVE_POWER_C,3063,Float32,kVAR,-100000.0,100000.0,4,FC03,1,30,Công suất phản kháng pha C,NULL,0,NULL,NULL
+26,Tổng công suất phản kháng,REACTIVE_POWER_TOTAL,3065,Float32,kVAR,-100000.0,100000.0,4,FC03,1,31,Tổng công suất phản kháng 3 pha,NULL,0,NULL,NULL
+27,Công suất biểu kiến pha A,APPARENT_POWER_A,3067,Float32,kVA,0.0,100000.0,4,FC03,1,32,Công suất biểu kiến pha A,NULL,0,NULL,NULL
+28,Công suất biểu kiến pha B,APPARENT_POWER_B,3069,Float32,kVA,0.0,100000.0,4,FC03,1,33,Công suất biểu kiến pha B,NULL,0,NULL,NULL
+29,Công suất biểu kiến pha C,APPARENT_POWER_C,3071,Float32,kVA,0.0,100000.0,4,FC03,1,34,Công suất biểu kiến pha C,NULL,0,NULL,NULL
+30,Tổng công suất biểu kiến,APPARENT_POWER_TOTAL,3073,Float32,kVA,0.0,100000.0,4,FC03,1,35,Tổng công suất biểu kiến 3 pha,NULL,0,NULL,NULL
+31,Tần số,FREQUENCY,3109,Float32,Hz,42.0,70.0,4,FC03,1,40,Tần số lưới điện,NULL,0,NULL,NULL
+32,Tần số (1s),FREQUENCY_1S,3089,Float32,Hz,42.0,70.0,4,FC03,0,41,Tần số lưới điện (1 giây),NULL,0,NULL,NULL
+33,Năng lượng tác dụng tiêu thụ,ACTIVE_ENERGY_IMPORT,3204,Int64,Wh,0.0,999999999.0,0,FC03,1,42,Tổng năng lượng tác dụng tiêu thụ,NULL,0,NULL,NULL
+34,Năng lượng tác dụng phát,ACTIVE_ENERGY_EXPORT,3208,Int64,Wh,0.0,999999999.0,0,FC03,1,43,Tổng năng lượng tác dụng phát,NULL,0,NULL,NULL
+35,Năng lượng tác dụng tổng,ACTIVE_ENERGY_TOTAL,3212,Int64,Wh,0.0,999999999.0,0,FC03,1,44,Tổng năng lượng tác dụng (delivered + received),NULL,0,NULL,NULL
+36,Năng lượng phản kháng phát,REACTIVE_ENERGY_DELIVERED,3220,Int64,VARh,0.0,999999999.0,0,FC03,1,45,Năng lượng phản kháng phát,NULL,0,NULL,NULL
+37,Năng lượng biểu kiến phát,APPARENT_ENERGY_DELIVERED,3236,Int64,VAh,0.0,999999999.0,0,FC03,1,46,Năng lượng biểu kiến phát,NULL,0,NULL,NULL

@@ -1,0 +1,172 @@
+@page
+@model DashboardChartModel
+@{
+    ViewData["Title"] = "Dashboard - Biểu đồ tổng quan";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard - Biểu đồ tổng quan
+                    </h4>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-sm btn-primary" id="refreshAll">
+                            <i class="fas fa-sync-alt"></i> Làm mới
+                        </button>
+                        <button type="button" class="btn btn-sm btn-success" id="startRealTime">
+                            <i class="fas fa-play"></i> Real-time
+                        </button>
+                        <button type="button" class="btn btn-sm btn-warning" id="stopRealTime">
+                            <i class="fas fa-stop"></i> Dừng
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Thống kê tổng quan -->
+                    <div class="row mb-4">
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-info">
+                                <div class="inner">
+                                    <h3 id="totalDevices">0</h3>
+                                    <p>Tổng thiết bị</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-success">
+                                <div class="inner">
+                                    <h3 id="activeDevices">0</h3>
+                                    <p>Thiết bị hoạt động</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-warning">
+                                <div class="inner">
+                                    <h3 id="totalReadings">0</h3>
+                                    <p>Tổng dữ liệu</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-danger">
+                                <div class="inner">
+                                    <h3 id="alarmCount">0</h3>
+                                    <p>Cảnh báo</p>
+                                </div>
+                                <div class="icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ chính -->
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">Biểu đồ dữ liệu tổng hợp</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container" style="position: relative; height:400px;">
+                                        <canvas id="mainChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">Thống kê theo thiết bị</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container" style="position: relative; height:400px;">
+                                        <canvas id="deviceChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biểu đồ chi tiết -->
+                    <div class="row mt-4">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">Điện áp theo thời gian</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container" style="position: relative; height:300px;">
+                                        <canvas id="voltageChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">Công suất theo thời gian</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container" style="position: relative; height:300px;">
+                                        <canvas id="powerChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bảng dữ liệu -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="card-title">Dữ liệu thiết bị mới nhất</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered table-striped" id="deviceTable">
+                                            <thead>
+                                                <tr>
+                                                    <th>Thiết bị</th>
+                                                    <th>Điện áp (V)</th>
+                                                    <th>Dòng điện (A)</th>
+                                                    <th>Công suất (kW)</th>
+                                                    <th>Tần số (Hz)</th>
+                                                    <th>Hệ số công suất</th>
+                                                    <th>Thời gian</th>
+                                                    <th>Trạng thái</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Dữ liệu sẽ được thêm bằng JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/dashboard-chart.js"></script>
+} 

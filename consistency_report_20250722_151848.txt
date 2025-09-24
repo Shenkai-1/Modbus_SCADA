@@ -1,0 +1,39 @@
+BÁO CÁO TÍNH NHẤT QUÁN DỮ LIỆU PYTHON VÀ C#
+============================================================
+Thời gian: 2025-07-22 15:18:48
+Thiết bị: 192.168.1.107:502
+
+DỮ LIỆU PYTHON:
+------------------------------
+Register 3035: 202.1634 V (big_endian_>f_>f)
+Register 3037: 0.1728 A (big_endian_>f_>f)
+Register 3039: 0.0183 A (big_endian_>f_>f)
+Register 3041: 0.1545 A (big_endian_>f_>f)
+Register 3045: 5.5944 A (big_endian_>f_>f)
+Register 3075: 0.0031  (big_endian_>f_>f)
+Register 3077: -0.1968  (big_endian_>f_>f)
+Register 3079: 2.2043  (big_endian_>f_>f)
+Register 3087: 1.0255 Hz (big_endian_>f_>f)
+
+DỮ LIỆU C#:
+------------------------------
+Register 41: -4.591774807899561e-41 (từ https://localhost:51796/api/devicereadings)
+Register 40: -4.591774807899561e-41 (từ https://localhost:51796/api/devicereadings)
+Register 39: -4.591774807899561e-41 (từ https://localhost:51796/api/devicereadings)
+Register 38: 0.005052412394434214 (từ https://localhost:51796/api/devicereadings)
+Register 36: 1.0354595184326172 (từ https://localhost:51796/api/devicereadings)
+Register 35: -1.8145151138305664 (từ https://localhost:51796/api/devicereadings)
+Register 34: 2.2160897254943848 (từ https://localhost:51796/api/devicereadings)
+Register 33: -0.1985773742198944 (từ https://localhost:51796/api/devicereadings)
+Register 32: 0.0031499506440013647 (từ https://localhost:51796/api/devicereadings)
+Register 31: 0.0010451662819832563 (từ https://localhost:51796/api/devicereadings)
+Register 30: 0.0010461289202794433 (từ https://localhost:51796/api/devicereadings)
+Register 29: 0.0010586556745693088 (từ https://localhost:51796/api/devicereadings)
+Register 28: -0.0010319555876776576 (từ https://localhost:51796/api/devicereadings)
+Register 27: 0.0010270295897498727 (từ https://localhost:51796/api/devicereadings)
+Register 26: -0.0010214124340564013 (từ https://localhost:51796/api/devicereadings)
+Register 25: -0.001037572743371129 (từ https://localhost:51796/api/devicereadings)
+Register 24: -0.0006301453104242682 (từ https://localhost:51796/api/devicereadings)
+Register 23: -0.00019386257918085903 (từ https://localhost:51796/api/devicereadings)
+Register 22: -0.00022605770209338516 (từ https://localhost:51796/api/devicereadings)
+Register 21: -0.0002102250582538545 (từ https://localhost:51796/api/devicereadings)

@@ -1,0 +1,597 @@
+{
+  "metadata": {
+    "timestamp": "2025-07-22T16:01:23.648875",
+    "device_ip": "192.168.1.107",
+    "device_port": 502,
+    "slave_id": 255,
+    "total_registers": 44
+  },
+  "registers": [
+    {
+      "address": 3001,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.0050958432257175446
+      },
+      "raw_registers": [
+        15270,
+        64264
+      ]
+    },
+    {
+      "address": 3003,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.005451170727610588
+      },
+      "raw_registers": [
+        15282,
+        40892
+      ]
+    },
+    {
+      "address": 3007,
+      "type": "general",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": NaN
+      },
+      "raw_registers": [
+        65472,
+        0
+      ]
+    },
+    {
+      "address": 3009,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.005138904321938753
+      },
+      "raw_registers": [
+        15272,
+        25665
+      ]
+    },
+    {
+      "address": 3011,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 5.238574028015137
+      },
+      "raw_registers": [
+        16551,
+        41574
+      ]
+    },
+    {
+      "address": 3013,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.8379431366920471
+      },
+      "raw_registers": [
+        16214,
+        33649
+      ]
+    },
+    {
+      "address": 3015,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 6.076517105102539
+      },
+      "raw_registers": [
+        16578,
+        29396
+      ]
+    },
+    {
+      "address": 3017,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 6.076517105102539
+      },
+      "raw_registers": [
+        16578,
+        29396
+      ]
+    },
+    {
+      "address": 3019,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 328.9249267578125
+      },
+      "raw_registers": [
+        17316,
+        30308
+      ]
+    },
+    {
+      "address": 3021,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 329.57269287109375,
+        "little_endian": -844858.25,
+        "modbus_swapped": -844858.25
+      },
+      "raw_registers": [
+        17316,
+        51534
+      ]
+    },
+    {
+      "address": 3023,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 328.8092346191406
+      },
+      "raw_registers": [
+        17316,
+        26517
+      ]
+    },
+    {
+      "address": 3025,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 329.102294921875
+      },
+      "raw_registers": [
+        17316,
+        36120
+      ]
+    },
+    {
+      "address": 3027,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 213.11497497558594
+      },
+      "raw_registers": [
+        17237,
+        7535
+      ]
+    },
+    {
+      "address": 3029,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 204.07350158691406
+      },
+      "raw_registers": [
+        17228,
+        4817
+      ]
+    },
+    {
+      "address": 3031,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 189.3306121826172
+      },
+      "raw_registers": [
+        17213,
+        21667
+      ]
+    },
+    {
+      "address": 3035,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 202.17303466796875
+      },
+      "raw_registers": [
+        17226,
+        11340
+      ]
+    },
+    {
+      "address": 3037,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.053894538432359695,
+        "little_endian": -4.163740158081055,
+        "modbus_swapped": -4.163740158081055
+      },
+      "raw_registers": [
+        15708,
+        49285
+      ]
+    },
+    {
+      "address": 3039,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.1429336667060852
+      },
+      "raw_registers": [
+        15890,
+        23860
+      ]
+    },
+    {
+      "address": 3041,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.08904839307069778
+      },
+      "raw_registers": [
+        15798,
+        24321
+      ]
+    },
+    {
+      "address": 3043,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.1429336667060852
+      },
+      "raw_registers": [
+        15890,
+        23860
+      ]
+    },
+    {
+      "address": 3045,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 5.412166118621826
+      },
+      "raw_registers": [
+        16557,
+        12407
+      ]
+    },
+    {
+      "address": 3047,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.9400200247764587
+      },
+      "raw_registers": [
+        16240,
+        42279
+      ]
+    },
+    {
+      "address": 3049,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 6.352193832397461,
+        "little_endian": 2756.049560546875,
+        "modbus_swapped": 2756.049560546875
+      },
+      "raw_registers": [
+        16587,
+        17708
+      ]
+    },
+    {
+      "address": 3051,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 6.352193832397461,
+        "little_endian": 2756.049560546875,
+        "modbus_swapped": 2756.049560546875
+      },
+      "raw_registers": [
+        16587,
+        17708
+      ]
+    },
+    {
+      "address": 3053,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.00019981722289230675
+      },
+      "raw_registers": [
+        47441,
+        34311
+      ]
+    },
+    {
+      "address": 3055,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.00021782604744657874
+      },
+      "raw_registers": [
+        47460,
+        26684
+      ]
+    },
+    {
+      "address": 3057,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.00021607926464639604
+      },
+      "raw_registers": [
+        47458,
+        37718
+      ]
+    },
+    {
+      "address": 3059,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.0006337225204333663
+      },
+      "raw_registers": [
+        47654,
+        8294
+      ]
+    },
+    {
+      "address": 3061,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.0010183879639953375
+      },
+      "raw_registers": [
+        47749,
+        31598
+      ]
+    },
+    {
+      "address": 3063,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.0010168574517592788,
+        "little_endian": 151274.078125,
+        "modbus_swapped": 151274.078125
+      },
+      "raw_registers": [
+        47749,
+        18451
+      ]
+    },
+    {
+      "address": 3065,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.001009200350381434,
+        "little_endian": 42298.515625,
+        "modbus_swapped": 42298.515625
+      },
+      "raw_registers": [
+        14980,
+        18213
+      ]
+    },
+    {
+      "address": 3067,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.0010260450653731823
+      },
+      "raw_registers": [
+        47750,
+        31836
+      ]
+    },
+    {
+      "address": 3069,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.0010378058068454266
+      },
+      "raw_registers": [
+        14984,
+        1788
+      ]
+    },
+    {
+      "address": 3071,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.0010399265447631478
+      },
+      "raw_registers": [
+        14984,
+        20005
+      ]
+    },
+    {
+      "address": 3073,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.0010320735163986683,
+        "little_endian": 21021.263671875,
+        "modbus_swapped": 21021.263671875
+      },
+      "raw_registers": [
+        14983,
+        18084
+      ]
+    },
+    {
+      "address": 3075,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.003109805751591921
+      },
+      "raw_registers": [
+        15179,
+        52706
+      ]
+    },
+    {
+      "address": 3077,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.19253817200660706
+      },
+      "raw_registers": [
+        48709,
+        10426
+      ]
+    },
+    {
+      "address": 3079,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 2.209462881088257
+      },
+      "raw_registers": [
+        16397,
+        26583
+      ]
+    },
+    {
+      "address": 3081,
+      "type": "power",
+      "unit": "kW",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -1.7906358242034912
+      },
+      "raw_registers": [
+        49125,
+        13198
+      ]
+    },
+    {
+      "address": 3083,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.20378203690052032
+      },
+      "raw_registers": [
+        48720,
+        44093
+      ]
+    },
+    {
+      "address": 3085,
+      "type": "power_factor",
+      "unit": "-",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -0.6856647729873657
+      },
+      "raw_registers": [
+        48943,
+        34746
+      ]
+    },
+    {
+      "address": 3087,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 1.0315325260162354
+      },
+      "raw_registers": [
+        16260,
+        2370
+      ]
+    },
+    {
+      "address": 3089,
+      "type": "power",
+      "unit": "kW",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": -1.7337325811386108
+      },
+      "raw_registers": [
+        49117,
+        60147
+      ]
+    },
+    {
+      "address": 3091,
+      "type": "voltage",
+      "unit": "V",
+      "source": "holding_registers",
+      "values": {
+        "big_endian": 0.005511770490556955
+      },
+      "raw_registers": [
+        15284,
+        39957
+      ]
+    }
+  ]
+}

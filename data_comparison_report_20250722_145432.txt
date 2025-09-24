@@ -1,0 +1,17 @@
+BÁO CÁO SO SÁNH DỮ LIỆU LOCAL VÀ PUBLISHED
+============================================================
+Thời gian: 2025-07-22 14:54:32
+Thiết bị: 192.168.1.107:502
+
+DỮ LIỆU LOCAL:
+------------------------------
+Register 3035: 202.4932 V (big_endian)
+Register 3037: 0.2356 A (big_endian)
+Register 3039: 0.3536 A (big_endian)
+Register 3041: 0.1180 A (big_endian)
+Register 3045: 5.2611 A (big_endian)
+Register 3079: 2.2059  (big_endian)
+Register 3087: 1.0360 Hz (big_endian)
+
+DỮ LIỆU PUBLISHED:
+------------------------------

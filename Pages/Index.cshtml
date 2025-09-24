@@ -1,0 +1,633 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Quản lý PM5320";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row justify-content-between align-items-center mb-4">
+            <div class="col-auto">
+                <h1 class="display-4 fw-bold">PM5320 Power Monitoring System</h1>
+                <p class="lead">Hệ thống giám sát và quản lý thiết bị đo lường điện năng PM5320 thời gian thực</p>
+            </div>
+        </div>
+        
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="d-flex gap-3">
+                    <a href="/Dashboard" class="btn btn-info btn-lg">
+                        <i class="fas fa-tachometer-alt me-2"></i>
+                        Dashboard
+                    </a>
+                    <a href="/Device" class="btn btn-success btn-lg">
+                        <i class="fas fa-microchip me-2"></i>
+                        Thiết bị PM5320
+                    </a>
+                    @if (Model.IsAdmin)
+                    {
+                        <a href="/Config" class="btn btn-primary btn-lg">
+                            <i class="fas fa-cog me-2"></i>
+                            Cấu hình
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid mt-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2>Quản lý thiết bị</h2>
+                <div>
+                    @if (Model.IsAdmin)
+                    {
+                        <button type="button" class="btn btn-success me-2" onclick="showAddDeviceModal()">
+                            <i class="fas fa-plus"></i> Thêm thiết bị
+                        </button>
+                    }
+                    <button type="button" class="btn btn-primary" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i> Làm mới
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        Danh sách thiết bị
+                        <span class="badge bg-info ms-2" id="deviceCount">0</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="alertContainer"></div>
+                    
+                    <div id="devicesContainer">
+                        <div class="d-flex justify-content-center p-4">
+                            <div class="spinner-border" role="status">
+                                <span class="visually-hidden">Đang tải...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" id="statisticsRow">
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="display-6 text-primary mb-2" id="totalDevices">0</div>
+                    <h5 class="card-title">Tổng thiết bị</h5>
+                    <p class="text-muted">Đã đăng ký</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="display-6 text-success mb-2" id="connectedDevices">0</div>
+                    <h5 class="card-title">Đang kết nối</h5>
+                    <p class="text-muted">Hoạt động bình thường</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="display-6 text-warning mb-2" id="disconnectedDevices">0</div>
+                    <h5 class="card-title">Mất kết nối</h5>
+                    <p class="text-muted">Cần kiểm tra</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <div class="display-6 text-info mb-2" id="totalReadings">0</div>
+                    <h5 class="card-title">Dữ liệu đọc</h5>
+                    <p class="text-muted">Hôm nay</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Device Modal -->
+<div class="modal fade" id="addDeviceModal" tabindex="-1" aria-labelledby="addDeviceModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="addDeviceForm">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addDeviceModalLabel">Thêm thiết bị mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="deviceName" class="form-label">Tên thiết bị</label>
+                        <input type="text" class="form-control" id="deviceName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceIpAddress" class="form-label">Địa chỉ IP</label>
+                        <input type="text" class="form-control" id="deviceIpAddress" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="devicePort" class="form-label">Port</label>
+                        <input type="number" class="form-control" id="devicePort" value="502" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceSlaveId" class="form-label">Slave ID</label>
+                        <input type="number" class="form-control" id="deviceSlaveId" value="255" min="1" max="255" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceDescription" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="deviceDescription" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Thêm thiết bị</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- SignalR JavaScript Client -->
+<script src="https://unpkg.com/@@microsoft/signalr@latest/dist/browser/signalr.min.js"></script>
+
+<script>
+    let connection;
+    let isConnected = false;
+    let devices = [];
+
+    // API Functions
+    async function fetchDevices() {
+        try {
+            const response = await fetch('/api/devices');
+            if (response.ok) {
+                devices = await response.json();
+                updateDevicesDisplay();
+                updateStatistics();
+            } else {
+                console.error('Error fetching devices:', response.statusText);
+            }
+        } catch (error) {
+            console.error('Error fetching devices:', error);
+            showAlert('Lỗi khi tải danh sách thiết bị', 'danger');
+        }
+    }
+
+    async function fetchCurrentReadings() {
+        try {
+            const response = await fetch('/api/devicereadings/current');
+            if (response.ok) {
+                const readings = await response.json();
+                console.log('Current readings:', readings);
+            }
+        } catch (error) {
+            console.error('Error fetching current readings:', error);
+        }
+    }
+
+    async function createDevice(deviceData) {
+        try {
+            const response = await fetch('/api/devices', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(deviceData)
+            });
+
+            if (response.ok) {
+                const newDevice = await response.json();
+                showAlert('Thiết bị đã được thêm thành công!', 'success');
+                await fetchDevices();
+                return newDevice;
+            } else {
+                const error = await response.text();
+                throw new Error(error);
+            }
+        } catch (error) {
+            console.error('Error creating device:', error);
+            showAlert('Lỗi khi thêm thiết bị: ' + error.message, 'danger');
+            throw error;
+        }
+    }
+
+    async function testDeviceConnection(deviceId) {
+        const testBtn = document.getElementById(`testBtn-${deviceId}`);
+        const statusElement = document.getElementById(`status-${deviceId}`);
+        
+        if (!testBtn || !statusElement) return;
+
+        try {
+            // Show loading state
+            testBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Đang kiểm tra...';
+            testBtn.disabled = true;
+            statusElement.innerHTML = `
+                <span class="badge bg-warning">
+                    <i class="fas fa-spinner fa-spin me-1"></i>
+                    Đang kết nối...
+                </span>
+            `;
+
+            // Call the API
+            const response = await fetch(`/api/DeviceConnection/status/${deviceId}`);
+            
+            if (response.ok) {
+                const connectionData = await response.json();
+                console.log('Connection status:', connectionData);
+                
+                // Update status based on response
+                if (connectionData.isConnected) {
+                    statusElement.innerHTML = `
+                        <span class="badge bg-success">
+                            <i class="fas fa-check-circle me-1"></i>
+                            Đã kết nối
+                        </span>
+                    `;
+                    
+                    // Show additional connection details if available
+                    if (connectionData.lastReadTime) {
+                        const lastRead = new Date(connectionData.lastReadTime);
+                        statusElement.innerHTML += `
+                            <small class="d-block text-muted mt-1">
+                                Đọc lần cuối: ${lastRead.toLocaleTimeString('vi-VN')}
+                            </small>
+                        `;
+                    }
+                } else {
+                    statusElement.innerHTML = `
+                        <span class="badge bg-danger">
+                            <i class="fas fa-times-circle me-1"></i>
+                            Mất kết nối
+                        </span>
+                    `;
+                    
+                    // Show error message if available
+                    if (connectionData.errorMessage) {
+                        statusElement.innerHTML += `
+                            <small class="d-block text-danger mt-1" title="${connectionData.errorMessage}">
+                                ${connectionData.errorMessage.length > 30 ? 
+                                  connectionData.errorMessage.substring(0, 30) + '...' : 
+                                  connectionData.errorMessage}
+                            </small>
+                        `;
+                    }
+                }
+            } else {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+        } catch (error) {
+            console.error('Error testing connection:', error);
+            statusElement.innerHTML = `
+                <span class="badge bg-danger">
+                    <i class="fas fa-exclamation-triangle me-1"></i>
+                    Lỗi kiểm tra
+                </span>
+                <small class="d-block text-danger mt-1" title="${error.message}">
+                    ${error.message.length > 30 ? error.message.substring(0, 30) + '...' : error.message}
+                </small>
+            `;
+        } finally {
+            // Reset button state
+            testBtn.innerHTML = '<i class="fas fa-plug me-1"></i>Kiểm tra';
+            testBtn.disabled = false;
+            
+            // Update connection statistics after a short delay
+            setTimeout(() => {
+                updateConnectionStatistics();
+            }, 100);
+        }
+    }
+
+    // UI Functions
+    function updateDevicesDisplay() {
+        const container = document.getElementById('devicesContainer');
+        if (!container) return;
+
+        if (devices.length === 0) {
+            const isAdmin = @Html.Raw(Json.Serialize(Model.IsAdmin));
+            container.innerHTML = `
+                <div class="text-center p-4">
+                    <i class="fas fa-microchip fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">Chưa có thiết bị nào</h4>
+                    <p class="text-muted">Hãy thêm thiết bị đầu tiên để bắt đầu giám sát.</p>
+                    ${isAdmin ? 
+                        `<button class="btn btn-primary" onclick="showAddDeviceModal()">
+                            <i class="fas fa-plus"></i> Thêm thiết bị
+                        </button>` : 
+                        `<p class="text-muted"><i class="fas fa-info-circle me-2"></i>Liên hệ quản trị viên để thêm thiết bị.</p>`
+                    }
+                </div>
+            `;
+        } else {
+            const devicesHtml = devices.map(device => `
+                <div class="row mb-3 device-item" data-device-id="${device.id}">
+                    <div class="col-md-8">
+                        <div class="d-flex align-items-center">
+                            <div class="device-icon me-3">
+                                <i class="fas fa-microchip fa-2x text-primary"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-1">${device.name}</h5>
+                                <p class="text-muted mb-0">${device.ipAddress}:${device.port}</p>
+                                ${device.description ? `<small class="text-muted">${device.description}</small>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="d-flex align-items-center justify-content-end gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="testDeviceConnection(${device.id})" id="testBtn-${device.id}">
+                                <i class="fas fa-plug me-1"></i>
+                                Kiểm tra
+                            </button>
+                            <div class="connection-status" id="status-${device.id}">
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-question me-1"></i>
+                                    Chưa kiểm tra
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+            `).join('');
+
+            container.innerHTML = devicesHtml;
+            
+            // Test connection for all devices automatically
+            devices.forEach(device => {
+                setTimeout(() => testDeviceConnection(device.id), Math.random() * 2000);
+            });
+        }
+    }
+
+    function updateStatistics() {
+        const totalDevices = devices.length;
+        const activeDevices = devices.filter(d => d.isActive).length;
+        const inactiveDevices = totalDevices - activeDevices;
+
+        document.getElementById('totalDevices').textContent = totalDevices;
+        document.getElementById('connectedDevices').textContent = activeDevices;
+        document.getElementById('disconnectedDevices').textContent = inactiveDevices;
+        document.getElementById('deviceCount').textContent = totalDevices;
+        
+        // Simulate readings count (this would come from API in real implementation)
+        document.getElementById('totalReadings').textContent = totalDevices * Math.floor(Math.random() * 100 + 50);
+    }
+
+    function updateConnectionStatistics() {
+        // Count connected devices based on actual connection status
+        const connectedElements = document.querySelectorAll('.badge.bg-success');
+        const disconnectedElements = document.querySelectorAll('.badge.bg-danger');
+        
+        if (connectedElements.length > 0 || disconnectedElements.length > 0) {
+            document.getElementById('connectedDevices').textContent = connectedElements.length;
+            document.getElementById('disconnectedDevices').textContent = disconnectedElements.length;
+        }
+    }
+
+    function showAlert(message, type = 'info') {
+        const alertContainer = document.getElementById('alertContainer');
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        alertContainer.appendChild(alertDiv);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+            alertDiv.remove();
+        }, 5000);
+    }
+
+    function showAddDeviceModal() {
+        const modal = new bootstrap.Modal(document.getElementById('addDeviceModal'));
+        modal.show();
+    }
+
+    async function toggleDevice(deviceId) {
+        try {
+            const device = devices.find(d => d.id === deviceId);
+            if (!device) return;
+
+            const response = await fetch(`/api/devices/${deviceId}/toggle-active`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(!device.isActive)
+            });
+
+            if (response.ok) {
+                showAlert(`Thiết bị đã được ${!device.isActive ? 'kích hoạt' : 'tạm dừng'}`, 'success');
+                await fetchDevices();
+            } else {
+                throw new Error('Failed to toggle device');
+            }
+        } catch (error) {
+            console.error('Error toggling device:', error);
+            showAlert('Lỗi khi thay đổi trạng thái thiết bị', 'danger');
+        }
+    }
+
+    // Initialize SignalR (keep existing functionality)
+    function initializeSignalR() {
+        connection = new signalR.HubConnectionBuilder()
+            .withUrl("/pm5320hub")
+            .withAutomaticReconnect()
+            .build();
+
+        connection.onreconnected(() => {
+            console.log("SignalR reconnected");
+            isConnected = true;
+        });
+
+        connection.onclose(() => {
+            console.log("SignalR disconnected");
+            isConnected = false;
+        });
+
+        connection.on("AllDevicesDataUpdated", function (devicesData) {
+            console.log("Received devices data:", devicesData);
+        });
+
+        connection.on("DeviceDataUpdated", function (deviceData) {
+            console.log("Received device data:", deviceData);
+        });
+
+        connection.start().then(function () {
+            console.log("SignalR Connected");
+            isConnected = true;
+        }).catch(function (err) {
+            console.error("SignalR Connection Error:", err);
+            isConnected = false;
+        });
+    }
+
+    // Refresh data
+    function refreshData() {
+        fetchDevices();
+        fetchCurrentReadings();
+        
+        // Test connections for all devices after a short delay
+        setTimeout(() => {
+            devices.forEach(device => {
+                testDeviceConnection(device.id);
+            });
+        }, 1000);
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize
+        fetchDevices();
+        fetchCurrentReadings();
+        initializeSignalR();
+
+        // Add device form handler
+        document.getElementById('addDeviceForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const deviceData = {
+                name: document.getElementById('deviceName').value,
+                ipAddress: document.getElementById('deviceIpAddress').value,
+                port: parseInt(document.getElementById('devicePort').value),
+                slaveId: parseInt(document.getElementById('deviceSlaveId').value),
+                description: document.getElementById('deviceDescription').value
+            };
+
+            try {
+                await createDevice(deviceData);
+                const modal = bootstrap.Modal.getInstance(document.getElementById('addDeviceModal'));
+                modal.hide();
+                document.getElementById('addDeviceForm').reset();
+            } catch (error) {
+                // Error already handled in createDevice
+            }
+        });
+    });
+</script>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 60px 0;
+        margin-bottom: 0;
+    }
+
+    .user-info-card {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 1.5rem;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .user-info-card .badge {
+        font-size: 0.75rem;
+    }
+
+    .user-info-card .btn-link {
+        text-decoration: none;
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .user-info-card .btn-link:hover {
+        text-decoration: underline;
+        color: #fff;
+    }
+    
+    .card {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        border: 1px solid rgba(0, 0, 0, 0.125);
+        transition: transform 0.2s;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    
+    .progress {
+        height: 8px;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .device-item {
+        padding: 15px;
+        border-radius: 8px;
+        transition: background-color 0.2s;
+    }
+    
+    .device-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .device-icon {
+        width: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .btn-group .btn {
+        margin-left: 5px;
+    }
+    
+    .spinner-border {
+        width: 3rem;
+        height: 3rem;
+    }
+    
+    .connection-status {
+        min-width: 120px;
+        text-align: center;
+    }
+    
+    .connection-status .badge {
+        font-size: 0.75rem;
+        padding: 0.5em 0.75em;
+    }
+    
+    .device-item:hover .connection-status .badge {
+        transform: scale(1.05);
+        transition: transform 0.2s ease;
+    }
+    
+    .connection-status small {
+        font-size: 0.7rem;
+        line-height: 1.2;
+    }
+    
+    
+    .badge.bg-warning i.fa-spin {
+        animation: pulse 1s infinite;
+    }
+</style> 

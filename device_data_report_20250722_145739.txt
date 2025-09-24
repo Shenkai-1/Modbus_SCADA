@@ -1,0 +1,36 @@
+BÁO CÁO DỮ LIỆU THIẾT BỊ MODBUS
+==================================================
+Thời gian: 2025-07-22 14:57:39
+Thiết bị: 192.168.1.107:502
+Slave ID: 255
+
+DỮ LIỆU ĐỌC ĐƯỢC:
+--------------------------------------------------
+Register 3035:   202.7766 V     - Voltage L-N Avg
+           Byte Order: big_endian
+           Raw Data: [17226, 50893]
+
+Register 3037:     0.1836 A     - Current A
+           Byte Order: big_endian
+           Raw Data: [15932, 1452]
+
+Register 3039:     0.1131 A     - Current B
+           Byte Order: big_endian
+           Raw Data: [15847, 39228]
+
+Register 3041:     0.0705 A     - Current C
+           Byte Order: big_endian
+           Raw Data: [15760, 29214]
+
+Register 3045:     5.7273 A     - Current Avg
+           Byte Order: big_endian
+           Raw Data: [16567, 17941]
+
+Register 3079:     2.2112       - Power Factor C
+           Byte Order: big_endian
+           Raw Data: [16397, 34071]
+
+Register 3087:     1.0543 Hz    - Frequency
+           Byte Order: big_endian
+           Raw Data: [16262, 62434]
+

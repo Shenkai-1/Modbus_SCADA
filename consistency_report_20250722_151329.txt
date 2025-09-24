@@ -1,0 +1,25 @@
+BÁO CÁO TÍNH NHẤT QUÁN DỮ LIỆU PYTHON VÀ C#
+============================================================
+Thời gian: 2025-07-22 15:13:29
+Thiết bị: 192.168.1.107:502
+
+DỮ LIỆU PYTHON:
+------------------------------
+Register 3035: 202.5910 V (big_endian_>f_>f)
+Register 3037: 0.2695 A (big_endian_>f_>f)
+Register 3039: 0.0539 A (big_endian_>f_>f)
+Register 3041: 0.3234 A (big_endian_>f_>f)
+Register 3045: 5.5837 A (big_endian_>f_>f)
+Register 3075: 0.0032  (big_endian_>f_>f)
+Register 3077: -0.1938  (big_endian_>f_>f)
+Register 3079: 2.2196  (big_endian_>f_>f)
+Register 3087: 1.0270 Hz (big_endian_>f_>f)
+
+DỮ LIỆU C#:
+------------------------------
+Register totalCount: 0 (từ https://localhost:51796/api/devicereadings)
+Register pageNumber: 1 (từ https://localhost:51796/api/devicereadings)
+Register pageSize: 20 (từ https://localhost:51796/api/devicereadings)
+Register totalPages: 0 (từ https://localhost:51796/api/devicereadings)
+Register hasPreviousPage: False (từ https://localhost:51796/api/devicereadings)
+Register hasNextPage: False (từ https://localhost:51796/api/devicereadings)

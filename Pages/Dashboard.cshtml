@@ -1,0 +1,548 @@
+@page
+@model PM5320Manager.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard - Quản lý theo khu vực";
+}
+
+<!-- Hidden element to pass admin status to JavaScript -->
+<div data-is-admin="@Model.IsAdmin.ToString().ToLower()" style="display: none;"></div>
+
+<!-- External JavaScript File -->
+<script src="~/js/dashboard.js?v=@DateTime.Now.Ticks&cache=false"></script>
+
+<div class="dashboard-container">
+    <!-- Header Section -->
+    <div class="dashboard-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="dashboard-title">
+                        <i class="fas fa-tachometer-alt me-3"></i>Dashboard TNS M5320
+                    </h1>
+                    <p class="dashboard-subtitle">Giám sát thiết bị PM5320 theo từng khu vực</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    @if (!string.IsNullOrEmpty(HttpContext.Session.GetString("UserId")))
+                    {
+                        <div class="user-info-card">
+                            <i class="fas fa-user me-2"></i>
+                            <span>@HttpContext.Session.GetString("Username")</span>
+                            @if (Model.IsAdmin)
+                            {
+                                <span class="badge bg-success ms-2">Admin</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-primary ms-2">User</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>    <!-- Main Content -->
+    <div class="dashboard-content">
+        <div class="container-fluid">
+            <!-- Area Filter Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-filter me-2 text-primary"></i>
+                                        <h6 class="mb-0 me-3">Lọc theo khu vực:</h6>
+                                        <select class="form-select" id="areaFilter" style="width: auto;">
+                                            <option value="">Tất cả khu vực</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    <button class="btn btn-outline-secondary btn-sm me-2" onclick="dashboardManager.clearFilter()">
+                                        <i class="fas fa-times me-1"></i>Xóa bộ lọc
+                                    </button>
+                                    <button class="btn btn-primary btn-sm" onclick="dashboardManager.refreshDashboard()">
+                                        <i class="fas fa-sync-alt me-1"></i>Làm mới
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>            <!-- Statistics Cards -->
+            <div class="row mb-4">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-primary">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number" id="totalAreas">0</h3>
+                            <p class="stat-label">Tổng khu vực</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-success">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number" id="totalDevices">0</h3>
+                            <p class="stat-label">Tổng thiết bị</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-warning">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number" id="connectedDevices">0</h3>
+                            <p class="stat-label">Đang kết nối</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number" id="offlineDevices">0</h3>
+                            <p class="stat-label">Mất kết nối</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Areas Grid -->
+            <div class="row" id="areasGrid">
+                <!-- Loading spinner -->
+                <div class="col-12 text-center py-5" id="areasLoading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Đang tải...</span>
+                    </div>
+                    <div class="mt-3">
+                        <h5 class="text-muted">Đang tải dữ liệu...</h5>
+                        <p class="text-muted">Vui lòng đợi trong giây lát</p>
+                    </div>
+                </div>
+            </div>
+            
+
+            <!-- Empty State -->
+            <div class="row" id="emptyState" style="display: none;">
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h4 class="text-muted">Không tìm thấy thiết bị nào</h4>
+                    <p class="text-muted">Hãy thử chọn khu vực khác hoặc xóa bộ lọc</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Floating Button -->
+    <div class="quick-actions">
+        <button class="btn btn-primary btn-fab" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-plus"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            @if (Model.IsAdmin)
+            {
+                <li>
+                    <a class="dropdown-item" href="/Config">
+                        <i class="fas fa-cog me-2"></i>
+                        Cấu hình
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item" href="/Users">
+                        <i class="fas fa-users me-2"></i>
+                        Quản lý người dùng
+                    </a>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+            }
+            <li>
+                <a class="dropdown-item" href="/Device">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Xem chi tiết thiết bị
+                </a>
+            </li>
+            <li>
+                <a class="dropdown-item" href="/">
+                    <i class="fas fa-home me-2"></i>
+                    Trang chủ
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Add Area Modal -->
+<div class="modal fade" id="addAreaModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm khu vực mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addAreaForm">
+                    <div class="mb-3">
+                        <label for="areaName" class="form-label">Tên khu vực *</label>
+                        <input type="text" class="form-control" id="areaName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="areaDescription" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="areaDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="dashboardManager.saveArea()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Area Modal -->
+<div class="modal fade" id="editAreaModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Chỉnh sửa khu vực</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editAreaForm">
+                    <input type="hidden" id="editAreaId">
+                    <div class="mb-3">
+                        <label for="editAreaName" class="form-label">Tên khu vực *</label>
+                        <input type="text" class="form-control" id="editAreaName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editAreaDescription" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="editAreaDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="dashboardManager.updateArea()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Device Modal -->
+<div class="modal fade" id="addDeviceModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm thiết bị mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addDeviceForm">
+                    <input type="hidden" id="deviceAreaId">
+                    <div class="mb-3">
+                        <label for="deviceAreaName" class="form-label">Khu vực</label>
+                        <input type="text" class="form-control" id="deviceAreaName" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceName" class="form-label">Tên thiết bị *</label>
+                        <input type="text" class="form-control" id="deviceName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceIp" class="form-label">Địa chỉ IP *</label>
+                        <input type="text" class="form-control" id="deviceIp" placeholder="192.168.1.100" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="devicePort" class="form-label">Cổng</label>
+                            <input type="number" class="form-control" id="devicePort" value="502" min="1" max="65535">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceSlaveId" class="form-label">Slave ID</label>
+                            <input type="number" class="form-control" id="deviceSlaveId" value="255" min="1" max="255">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceTimeout" class="form-label">Timeout (ms)</label>
+                        <input type="number" class="form-control" id="deviceTimeout" value="5000" min="1000" max="30000">
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceDescription" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="deviceDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="dashboardManager.saveDevice()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .dashboard-container {
+        background-color: #f8f9fa;
+        min-height: 100vh;
+    }
+
+    .dashboard-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem 0;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .dashboard-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .dashboard-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    .dashboard-content {
+        padding: 2rem 0;
+    }
+
+    .filter-card {
+        border: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-radius: 10px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .stat-card.clickable {
+        cursor: pointer;
+    }
+
+    .stat-card.clickable:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+        margin-right: 1rem;
+    }
+
+    .stat-content {
+        flex: 1;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        color: #333;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        color: #666;
+        margin-bottom: 0;
+    }
+
+
+    .table th {
+        border-top: none;
+        font-weight: 600;
+        color: #495057;
+        font-size: 0.9rem;
+    }
+
+    .table td {
+        vertical-align: middle;
+        font-size: 0.9rem;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .area-section {
+        margin-bottom: 2rem;
+    }
+
+    .connection-status .badge {
+        min-width: 100px;
+        text-align: center;
+    }
+
+    .btn-fab {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        z-index: 1000;
+    }
+
+    .quick-actions .dropdown-menu {
+        bottom: 70px;
+        right: 0;
+        transform: translateY(0);
+    }
+</style>
+
+<!-- Responsive table CSS -->
+<style>
+    @@media (max-width: 768px) {
+        .table-responsive {
+            font-size: 0.8rem;
+        }
+        
+        .btn-group-sm .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+    }
+</style>
+
+
+<!-- Add Area Modal -->
+<div class="modal fade" id="addAreaModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm khu vực mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addAreaForm">
+                    <div class="mb-3">
+                        <label for="areaName" class="form-label">Tên khu vực *</label>
+                        <input type="text" class="form-control" id="areaName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="areaDescription" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="areaDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="dashboardManager.saveArea()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Area Modal -->
+<div class="modal fade" id="editAreaModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Chỉnh sửa khu vực</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editAreaForm">
+                    <input type="hidden" id="editAreaId">
+                    <div class="mb-3">
+                        <label for="editAreaName" class="form-label">Tên khu vực *</label>
+                        <input type="text" class="form-control" id="editAreaName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editAreaDescription" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="editAreaDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="dashboardManager.updateArea()">Cập nhật</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Device Modal -->
+<div class="modal fade" id="addDeviceModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thêm thiết bị mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addDeviceForm">
+                    <input type="hidden" id="deviceAreaId">
+                    <div class="mb-3">
+                        <label for="deviceAreaName" class="form-label">Khu vực</label>
+                        <input type="text" class="form-control" id="deviceAreaName" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceName" class="form-label">Tên thiết bị *</label>
+                        <input type="text" class="form-control" id="deviceName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceIp" class="form-label">Địa chỉ IP *</label>
+                        <input type="text" class="form-control" id="deviceIp" placeholder="192.168.1.100" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="devicePort" class="form-label">Cổng</label>
+                            <input type="number" class="form-control" id="devicePort" value="502" min="1" max="65535">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="deviceSlaveId" class="form-label">Slave ID</label>
+                            <input type="number" class="form-control" id="deviceSlaveId" value="255" min="1" max="255">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceTimeout" class="form-label">Timeout (ms)</label>
+                        <input type="number" class="form-control" id="deviceTimeout" value="5000" min="1000" max="30000">
+                    </div>
+                    <div class="mb-3">
+                        <label for="deviceDescription" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="deviceDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="dashboardManager.saveDevice()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,159 @@
+================================================================================
+THIẾT BỊ SCHNEIDER ELECTRIC POWERLOGIC PM5320
+TÀI LIỆU REGISTER MODBUS
+================================================================================
+Thời gian tạo: 2025-07-22 13:50:45
+Địa chỉ thiết bị: 192.168.1.107:502
+Slave ID: 255
+================================================================================
+
+
+ĐIỆN ÁP (VOLTAGE)
+--------------------------------------------------------------------------------
+Địa chỉ  Tên                            Đơn vị     Giá trị         Mô tả                                   
+--------------------------------------------------------------------------------
+3001     Voltage L1-N                   V          0.0051          Điện áp pha L1-N                        
+3003     Voltage L2-N                   V          0.0055          Điện áp pha L2-N                        
+3009     Voltage L3-N                   V          0.0052          Điện áp pha L3-N                        
+3011     Voltage L1-L2                  V          4.6173          Điện áp pha L1-L2                       
+3013     Voltage L2-L3                  V          1.4236          Điện áp pha L2-L3                       
+3015     Voltage L3-L1                  V          6.0408          Điện áp pha L3-L1                       
+3017     Voltage L-L Avg                V          6.0408          Điện áp trung bình L-L                  
+3019     Voltage L-N Avg                V          329.5966        Điện áp trung bình L-N                  
+3021     Voltage L1-N (1s)              V          329.4982        Điện áp L1-N (1 giây)                   
+3023     Voltage L2-N (1s)              V          327.9350        Điện áp L2-N (1 giây)                   
+3025     Voltage L3-N (1s)              V          329.0100        Điện áp L3-N (1 giây)                   
+3027     Voltage L1-L2 (1s)             V          212.1532        Điện áp L1-L2 (1 giây)                  
+3029     Voltage L2-L3 (1s)             V          204.9786        Điện áp L2-L3 (1 giây)                  
+3031     Voltage L3-L1 (1s)             V          188.8036        Điện áp L3-L1 (1 giây)                  
+3035     Voltage L-N Avg (1s)           V          201.9785        Điện áp trung bình L-N (1 giây)         
+3059     Reactive Power A               kVAr       N/A             Công suất phản kháng pha A              
+3061     Reactive Power B               kVAr       N/A             Công suất phản kháng pha B              
+3063     Reactive Power C               kVAr       N/A             Công suất phản kháng pha C              
+3065     Reactive Power Total           kVAr       0.0010          Công suất phản kháng tổng               
+3067     Apparent Power A               kVA        N/A             Công suất biểu kiến pha A               
+3069     Apparent Power B               kVA        0.0010          Công suất biểu kiến pha B               
+3071     Apparent Power C               kVA        0.0010          Công suất biểu kiến pha C               
+3073     Apparent Power Total           kVA        0.0010          Công suất biểu kiến tổng                
+3095     Reactive Energy Import         kVArh      N/A             Năng lượng phản kháng nhập              
+3097     Reactive Energy Export         kVArh      N/A             Năng lượng phản kháng xuất              
+--------------------------------------------------------------------------------
+
+DÒNG ĐIỆN (CURRENT)
+--------------------------------------------------------------------------------
+Địa chỉ  Tên                            Đơn vị     Giá trị         Mô tả                                   
+--------------------------------------------------------------------------------
+3037     Current A                      A          0.1783          Dòng điện pha A                         
+3039     Current B                      A          0.1484          Dòng điện pha B                         
+3041     Current C                      A          0.3267          Dòng điện pha C                         
+3043     Current N                      A          0.3267          Dòng điện trung tính                    
+3045     Current Avg                    A          5.0375          Dòng điện trung bình                    
+3047     Current A (1s)                 A          1.4854          Dòng điện pha A (1 giây)                
+3049     Current B (1s)                 A          6.5229          Dòng điện pha B (1 giây)                
+--------------------------------------------------------------------------------
+
+CÔNG SUẤT (POWER)
+--------------------------------------------------------------------------------
+Địa chỉ  Tên                            Đơn vị     Giá trị         Mô tả                                   
+--------------------------------------------------------------------------------
+3051     Active Power A                 kW         N/A             Công suất tác dụng pha A                
+3053     Active Power B                 kW         N/A             Công suất tác dụng pha B                
+3055     Active Power C                 kW         N/A             Công suất tác dụng pha C                
+3057     Active Power Total             kW         N/A             Công suất tác dụng tổng                 
+3075     Power Factor A                            0.0031          Hệ số công suất pha A                   
+3077     Power Factor B                            N/A             Hệ số công suất pha B                   
+3079     Power Factor C                            2.2130          Hệ số công suất pha C                   
+3081     Power Factor Total                        N/A             Hệ số công suất tổng                    
+3091     Active Energy Import           kWh        0.0060          Năng lượng tác dụng nhập                
+3093     Active Energy Export           kWh        N/A             Năng lượng tác dụng xuất                
+--------------------------------------------------------------------------------
+
+TẦN SỐ (FREQUENCY)
+--------------------------------------------------------------------------------
+Địa chỉ  Tên                            Đơn vị     Giá trị         Mô tả                                   
+--------------------------------------------------------------------------------
+3087     Frequency                      Hz         1.0305          Tần số hệ thống                         
+3089     Frequency (1s)                 Hz         N/A             Tần số hệ thống (1 giây)                
+--------------------------------------------------------------------------------
+
+
+BẢNG TỔNG HỢP TẤT CẢ REGISTER CÓ DỮ LIỆU
+================================================================================
+Địa chỉ  Tên                       Đơn vị   Giá trị      Kiểu dữ liệu Mô tả                         
+--------------------------------------------------------------------------------
+3001     Voltage L1-N              V        0.0051       float32      Điện áp pha L1-N              
+3003     Voltage L2-N              V        0.0055       float32      Điện áp pha L2-N              
+3009     Voltage L3-N              V        0.0052       float32      Điện áp pha L3-N              
+3011     Voltage L1-L2             V        4.6173       float32      Điện áp pha L1-L2             
+3013     Voltage L2-L3             V        1.4236       float32      Điện áp pha L2-L3             
+3015     Voltage L3-L1             V        6.0408       float32      Điện áp pha L3-L1             
+3017     Voltage L-L Avg           V        6.0408       float32      Điện áp trung bình L-L
+3019     Voltage L-N Avg           V        329.5966     float32      Điện áp trung bình L-N        
+3021     Voltage L1-N (1s)         V        329.4982     float32      Điện áp L1-N (1 giây)         
+3023     Voltage L2-N (1s)         V        327.9350     float32      Điện áp L2-N (1 giây)         
+3025     Voltage L3-N (1s)         V        329.0100     float32      Điện áp L3-N (1 giây)         
+3027     Voltage L1-L2 (1s)        V        212.1532     float32      Điện áp L1-L2 (1 giây)        
+3029     Voltage L2-L3 (1s)        V        204.9786     float32      Điện áp L2-L3 (1 giây)        
+3031     Voltage L3-L1 (1s)        V        188.8036     float32      Điện áp L3-L1 (1 giây)        
+3035     Voltage L-N Avg (1s)      V        201.9785     float32      Điện áp trung bình L-N (1 giây)
+3037     Current A                 A        0.1783       float32      Dòng điện pha A               
+3039     Current B                 A        0.1484       float32      Dòng điện pha B               
+3041     Current C                 A        0.3267       float32      Dòng điện pha C               
+3043     Current N                 A        0.3267       float32      Dòng điện trung tính          
+3045     Current Avg               A        5.0375       float32      Dòng điện trung bình          
+3047     Current A (1s)            A        1.4854       float32      Dòng điện pha A (1 giây)      
+3049     Current B (1s)            A        6.5229       float32      Dòng điện pha B (1 giây)      
+3065     Reactive Power Total      kVAr     0.0010       float32      Công suất phản kháng tổng     
+3069     Apparent Power B          kVA      0.0010       float32      Công suất biểu kiến pha B     
+3071     Apparent Power C          kVA      0.0010       float32      Công suất biểu kiến pha C     
+3073     Apparent Power Total      kVA      0.0010       float32      Công suất biểu kiến tổng      
+3075     Power Factor A                     0.0031       float32      Hệ số công suất pha A
+3077     Power Factor B                     0.0031       float32      Hệ số công suất pha B
+3079     Power Factor C                     2.2130       float32      Hệ số công suất pha C         
+3087     Frequency                 Hz       1.0305       float32      Tần số hệ thống               
+3091     Active Energy Import      kWh      0.0060       float32      Năng lượng tác dụng nhập      
+--------------------------------------------------------------------------------
+
+
+THÔNG TIN KỸ THUẬT
+============================================================
+• Protocol: Modbus TCP
+• Port: 502
+• Data Type: Float32 (2 registers), UInt16 (1 register)
+• Byte Order: Big Endian, Little Endian, Modbus Swapped
+• Update Rate: 1 giây
+• Accuracy: ±0.1% cho điện áp và dòng điện
+• Range: 0-1000V cho điện áp, 0-2000A cho dòng điện
+
+
+HƯỚNG DẪN SỬ DỤNG
+============================================================
+1. Đọc giá trị: Sử dụng Modbus TCP client
+2. Function Code: 03 (Read Holding Registers)
+3. Địa chỉ: Sử dụng địa chỉ register trong bảng trên
+4. Số lượng register: 1 cho UInt16, 2 cho Float32
+5. Giải mã: Sử dụng byte order phù hợp
+
+
+VÍ DỤ CODE PYTHON
+============================================================
+from pymodbus.client import ModbusTcpClient
+import struct
+
+client = ModbusTcpClient('192.168.1.107', port=502)
+if client.connect():
+    # Đọc điện áp L1-N
+    rr = client.read_holding_registers(address=3035, count=2, slave=255)
+    if not rr.isError():
+        voltage = struct.unpack('>f', struct.pack('>HH', rr.registers[0], rr.registers[1]))[0]
+        print(f'Điện áp L1-N: {voltage:.2f} V')
+    client.close()
+
+
+THỐNG KÊ
+============================================================
+• Tổng số register có dữ liệu: 30
+• Register Float32: 30
+• Register UInt16: 0
+• Register UInt32: 0
+• Register UInt64: 0

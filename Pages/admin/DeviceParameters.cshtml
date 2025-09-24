@@ -1,0 +1,690 @@
+@page
+@model DeviceParametersModel
+@{
+    ViewData["Title"] = "Quản lý tham số thiết bị - PM5320 Manager";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cogs me-2"></i>
+                        Quản lý tham số thiết bị
+                    </h5>
+                    <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#addParameterModal">
+                        <i class="fas fa-plus me-1"></i>
+                        Thêm tham số
+                    </button>
+                </div>
+                
+                <div class="card-body">
+                    <!-- Messages will be dynamically inserted here by JavaScript -->
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Thứ tự</th>
+                                    <th>Tên tham số</th>
+                                    <th>Địa chỉ Register</th>
+                                    <th>Kiểu dữ liệu</th>
+                                    <th>Đơn vị</th>
+                                    <th>Phạm vi</th>
+                                    <th>Số thập phân</th>
+                                    <th>Function Code</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="parameters-table-body">
+                                <!-- Parameters will be loaded dynamically by JavaScript -->
+                                <tr>
+                                    <td colspan="10" class="text-center py-4">
+                                        <div class="spinner-border text-primary me-2" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        Đang tải tham số...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Parameter Modal -->
+<div class="modal fade" id="addParameterModal" tabindex="-1" aria-labelledby="addParameterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="addParameterModalLabel">
+                    <i class="fas fa-plus-circle me-2"></i>
+                    Thêm tham số mới
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="addParameterForm">
+                <div class="modal-body">
+                    <!-- Basic Information -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Thông tin cơ bản
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="addParameterName" class="form-label">
+                                            <i class="fas fa-tag me-1"></i>
+                                            Tên tham số <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="addParameterName" name="name" 
+                                               required maxlength="100" placeholder="Nhập tên tham số..." />
+                                        <div class="form-text">Tên hiển thị của tham số</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="addParameterCode" class="form-label">
+                                            <i class="fas fa-code me-1"></i>
+                                            Mã tham số <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="addParameterCode" name="code" 
+                                               required maxlength="50" placeholder="VD: VOLTAGE_L1N" />
+                                        <div class="form-text">Mã định danh duy nhất</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="addParameterRegisterAddress" class="form-label">
+                                            <i class="fas fa-map-marker-alt me-1"></i>
+                                            Địa chỉ thanh ghi <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="number" class="form-control" id="addParameterRegisterAddress" 
+                                               name="registerAddress" min="0" max="65535" required placeholder="0" />
+                                        <div class="form-text">Địa chỉ Modbus (0-65535)</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="addParameterDataType" class="form-label">
+                                            <i class="fas fa-database me-1"></i>
+                                            Kiểu dữ liệu <span class="text-danger">*</span>
+                                        </label>
+                                        <select class="form-select" id="addParameterDataType" name="dataType" required>
+                                            <option value="">-- Chọn kiểu dữ liệu --</option>
+                                            <option value="Float32" selected>Float32 (32-bit)</option>
+                                            <option value="Int16">Int16 (16-bit có dấu)</option>
+                                            <option value="Int32">Int32 (32-bit có dấu)</option>
+                                            <option value="UInt16">UInt16 (16-bit không dấu)</option>
+                                            <option value="UInt32">UInt32 (32-bit không dấu)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="addParameterFunctionCode" class="form-label">
+                                            <i class="fas fa-cog me-1"></i>
+                                            Function Code <span class="text-danger">*</span>
+                                        </label>
+                                        <select class="form-select" id="addParameterFunctionCode" name="functionCode" required>
+                                            <option value="">-- Chọn Function Code --</option>
+                                            <option value="FC03" selected>FC03 - Read Holding Registers</option>
+                                            <option value="FC04">FC04 - Read Input Registers</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Display Configuration -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-display me-2"></i>
+                                Cấu hình hiển thị
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="addParameterUnit" class="form-label">
+                                            <i class="fas fa-ruler me-1"></i>
+                                            Đơn vị
+                                        </label>
+                                        <input type="text" class="form-control" id="addParameterUnit" name="unit" 
+                                               maxlength="10" placeholder="VD: V, A, W" />
+                                        <div class="form-text">Đơn vị đo lường</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="addParameterDecimalPlaces" class="form-label">
+                                            <i class="fas fa-decimal me-1"></i>
+                                            Số thập phân
+                                        </label>
+                                        <input type="number" class="form-control" id="addParameterDecimalPlaces" 
+                                               name="decimalPlaces" value="2" min="0" max="6" />
+                                        <div class="form-text">Số chữ số sau dấu phẩy</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="addParameterMinValue" class="form-label">
+                                            <i class="fas fa-arrow-down me-1"></i>
+                                            Giá trị tối thiểu
+                                        </label>
+                                        <input type="number" class="form-control" id="addParameterMinValue" 
+                                               name="minValue" step="0.01" value="0" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="addParameterMaxValue" class="form-label">
+                                            <i class="fas fa-arrow-up me-1"></i>
+                                            Giá trị tối đa
+                                        </label>
+                                        <input type="number" class="form-control" id="addParameterMaxValue" 
+                                               name="maxValue" step="0.01" value="100" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="addParameterDisplayOrder" class="form-label">
+                                            <i class="fas fa-sort-numeric-up me-1"></i>
+                                            Thứ tự hiển thị
+                                        </label>
+                                        <input type="number" class="form-control" id="addParameterDisplayOrder" 
+                                               name="displayOrder" value="0" min="0" />
+                                        <div class="form-text">Thứ tự sắp xếp khi hiển thị</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            <i class="fas fa-toggle-on me-1"></i>
+                                            Trạng thái
+                                        </label>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" name="isActive" 
+                                                   id="addParameterIsActive" checked />
+                                            <label class="form-check-label" for="addParameterIsActive">
+                                                Tham số hoạt động
+                                            </label>
+                                        </div>
+                                        <div class="form-text">Bật/tắt tham số này</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="addParameterDescription" class="form-label">
+                                    <i class="fas fa-comment me-1"></i>
+                                    Mô tả
+                                </label>
+                                <textarea class="form-control" id="addParameterDescription" name="description" 
+                                          rows="2" placeholder="Mô tả chi tiết về tham số..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alarm Configuration -->
+                    <div class="card">
+                        <div class="card-header bg-warning text-dark">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Cấu hình cảnh báo
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-check form-switch mb-3">
+                                        <input class="form-check-input" type="checkbox" name="enableAlarm" 
+                                               id="addEnableAlarm" />
+                                        <label class="form-check-label" for="addEnableAlarm">
+                                            <strong>Bật cảnh báo cho tham số này</strong>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="addAlarmConfig" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="addLowAlarm" class="form-label">
+                                                <i class="fas fa-thermometer-quarter me-1"></i>
+                                                Giá trị cảnh báo thấp
+                                            </label>
+                                            <input type="number" class="form-control" id="addLowAlarm" 
+                                                   name="lowAlarm" step="0.01" value="0" />
+                                            <div class="form-text">Cảnh báo khi giá trị < ngưỡng này</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="addHighAlarm" class="form-label">
+                                                <i class="fas fa-thermometer-full me-1"></i>
+                                                Giá trị cảnh báo cao
+                                            </label>
+                                            <input type="number" class="form-control" id="addHighAlarm" 
+                                                   name="highAlarm" step="0.01" value="100" />
+                                            <div class="form-text">Cảnh báo khi giá trị > ngưỡng này</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="addAlarmMessage" class="form-label">
+                                                <i class="fas fa-comment-alt me-1"></i>
+                                                Tin nhắn cảnh báo
+                                            </label>
+                                            <input type="text" class="form-control" id="addAlarmMessage" 
+                                                   name="alarmMessage" maxlength="255" 
+                                                   placeholder="Tin nhắn hiển thị khi có cảnh báo..." />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>
+                        Hủy
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i>
+                        Lưu tham số
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Parameter Modal -->
+<div class="modal fade" id="editParameterModal" tabindex="-1" aria-labelledby="editParameterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="editParameterModalLabel">
+                    <i class="fas fa-edit me-2"></i>
+                    Chỉnh sửa tham số
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editParameterForm">
+                <div class="modal-body">
+                    <input type="hidden" id="editParameterId" name="id" />
+                    
+                    <!-- Basic Information -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Thông tin cơ bản
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="editParameterName" class="form-label">
+                                            <i class="fas fa-tag me-1"></i>
+                                            Tên tham số <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="editParameterName" name="name" 
+                                               required maxlength="100" placeholder="Nhập tên tham số..." />
+                                        <div class="form-text">Tên hiển thị của tham số</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="editParameterCode" class="form-label">
+                                            <i class="fas fa-code me-1"></i>
+                                            Mã tham số <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="editParameterCode" name="code" 
+                                               required maxlength="50" placeholder="VD: VOLTAGE_L1N" />
+                                        <div class="form-text">Mã định danh duy nhất</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="editParameterRegisterAddress" class="form-label">
+                                            <i class="fas fa-map-marker-alt me-1"></i>
+                                            Địa chỉ thanh ghi <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="number" class="form-control" id="editParameterRegisterAddress" 
+                                               name="registerAddress" min="0" max="65535" required placeholder="0" />
+                                        <div class="form-text">Địa chỉ Modbus (0-65535)</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="editParameterDataType" class="form-label">
+                                            <i class="fas fa-database me-1"></i>
+                                            Kiểu dữ liệu <span class="text-danger">*</span>
+                                        </label>
+                                        <select class="form-select" id="editParameterDataType" name="dataType" required>
+                                            <option value="">-- Chọn kiểu dữ liệu --</option>
+                                            <option value="Float32">Float32 (32-bit)</option>
+                                            <option value="Int16">Int16 (16-bit có dấu)</option>
+                                            <option value="Int32">Int32 (32-bit có dấu)</option>
+                                            <option value="UInt16">UInt16 (16-bit không dấu)</option>
+                                            <option value="UInt32">UInt32 (32-bit không dấu)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="editParameterFunctionCode" class="form-label">
+                                            <i class="fas fa-cog me-1"></i>
+                                            Function Code <span class="text-danger">*</span>
+                                        </label>
+                                        <select class="form-select" id="editParameterFunctionCode" name="functionCode" required>
+                                            <option value="">-- Chọn Function Code --</option>
+                                            <option value="FC03">FC03 - Read Holding Registers</option>
+                                            <option value="FC04">FC04 - Read Input Registers</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Display Configuration -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-light">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-display me-2"></i>
+                                Cấu hình hiển thị
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="editParameterUnit" class="form-label">
+                                            <i class="fas fa-ruler me-1"></i>
+                                            Đơn vị
+                                        </label>
+                                        <input type="text" class="form-control" id="editParameterUnit" name="unit" 
+                                               maxlength="10" placeholder="VD: V, A, W" />
+                                        <div class="form-text">Đơn vị đo lường</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="editParameterDecimalPlaces" class="form-label">
+                                            <i class="fas fa-decimal me-1"></i>
+                                            Số thập phân
+                                        </label>
+                                        <input type="number" class="form-control" id="editParameterDecimalPlaces" 
+                                               name="decimalPlaces" min="0" max="6" />
+                                        <div class="form-text">Số chữ số sau dấu phẩy</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="editParameterMinValue" class="form-label">
+                                            <i class="fas fa-arrow-down me-1"></i>
+                                            Giá trị tối thiểu
+                                        </label>
+                                        <input type="number" class="form-control" id="editParameterMinValue" 
+                                               name="minValue" step="0.01" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="mb-3">
+                                        <label for="editParameterMaxValue" class="form-label">
+                                            <i class="fas fa-arrow-up me-1"></i>
+                                            Giá trị tối đa
+                                        </label>
+                                        <input type="number" class="form-control" id="editParameterMaxValue" 
+                                               name="maxValue" step="0.01" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="editParameterDisplayOrder" class="form-label">
+                                            <i class="fas fa-sort-numeric-up me-1"></i>
+                                            Thứ tự hiển thị
+                                        </label>
+                                        <input type="number" class="form-control" id="editParameterDisplayOrder" 
+                                               name="displayOrder" min="0" />
+                                        <div class="form-text">Thứ tự sắp xếp khi hiển thị</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">
+                                            <i class="fas fa-toggle-on me-1"></i>
+                                            Trạng thái
+                                        </label>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" name="isActive" 
+                                                   id="editParameterIsActive" />
+                                            <label class="form-check-label" for="editParameterIsActive">
+                                                Tham số hoạt động
+                                            </label>
+                                        </div>
+                                        <div class="form-text">Bật/tắt tham số này</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="editParameterDescription" class="form-label">
+                                    <i class="fas fa-comment me-1"></i>
+                                    Mô tả
+                                </label>
+                                <textarea class="form-control" id="editParameterDescription" name="description" 
+                                          rows="2" placeholder="Mô tả chi tiết về tham số..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alarm Configuration -->
+                    <div class="card">
+                        <div class="card-header bg-warning text-dark">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Cấu hình cảnh báo
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-check form-switch mb-3">
+                                        <input class="form-check-input" type="checkbox" name="enableAlarm" 
+                                               id="editEnableAlarm" />
+                                        <label class="form-check-label" for="editEnableAlarm">
+                                            <strong>Bật cảnh báo cho tham số này</strong>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="editAlarmConfig" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="editLowAlarm" class="form-label">
+                                                <i class="fas fa-thermometer-quarter me-1"></i>
+                                                Giá trị cảnh báo thấp
+                                            </label>
+                                            <input type="number" class="form-control" id="editLowAlarm" 
+                                                   name="lowAlarm" step="0.01" />
+                                            <div class="form-text">Cảnh báo khi giá trị < ngưỡng này</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="editHighAlarm" class="form-label">
+                                                <i class="fas fa-thermometer-full me-1"></i>
+                                                Giá trị cảnh báo cao
+                                            </label>
+                                            <input type="number" class="form-control" id="editHighAlarm" 
+                                                   name="highAlarm" step="0.01" />
+                                            <div class="form-text">Cảnh báo khi giá trị > ngưỡng này</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="mb-3">
+                                            <label for="editAlarmMessage" class="form-label">
+                                                <i class="fas fa-comment-alt me-1"></i>
+                                                Tin nhắn cảnh báo
+                                            </label>
+                                            <input type="text" class="form-control" id="editAlarmMessage" 
+                                                   name="alarmMessage" maxlength="255" 
+                                                   placeholder="Tin nhắn hiển thị khi có cảnh báo..." />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-1"></i>
+                        Hủy
+                    </button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-save me-1"></i>
+                        Cập nhật tham số
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Parameter Modal -->
+<div class="modal fade" id="deleteParameterModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Xác nhận xóa
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="deleteParameterForm">
+                <div class="modal-body">
+                    <input type="hidden" id="deleteParameterId" name="id" />
+                    <p>Bạn có chắc chắn muốn xóa tham số <strong id="deleteParameterName"></strong>?</p>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Lưu ý:</strong> Hành động này không thể hoàn tác. Tất cả dữ liệu đọc của tham số này sẽ bị xóa.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash me-1"></i>
+                        Xóa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/device-parameters.js"></script>
+    <script>
+        // Handle alarm configuration toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add modal alarm toggle
+            const addEnableAlarm = document.getElementById('addEnableAlarm');
+            const addAlarmConfig = document.getElementById('addAlarmConfig');
+            
+            if (addEnableAlarm && addAlarmConfig) {
+                addEnableAlarm.addEventListener('change', function() {
+                    if (this.checked) {
+                        addAlarmConfig.style.display = 'block';
+                        addAlarmConfig.classList.add('fade-in');
+                    } else {
+                        addAlarmConfig.style.display = 'none';
+                        addAlarmConfig.classList.remove('fade-in');
+                    }
+                });
+            }
+            
+            // Edit modal alarm toggle
+            const editEnableAlarm = document.getElementById('editEnableAlarm');
+            const editAlarmConfig = document.getElementById('editAlarmConfig');
+            
+            if (editEnableAlarm && editAlarmConfig) {
+                editEnableAlarm.addEventListener('change', function() {
+                    if (this.checked) {
+                        editAlarmConfig.style.display = 'block';
+                        editAlarmConfig.classList.add('fade-in');
+                    } else {
+                        editAlarmConfig.style.display = 'none';
+                        editAlarmConfig.classList.remove('fade-in');
+                    }
+                });
+            }
+        });
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        .modal-xl {
+            max-width: 1200px;
+        }
+        
+        .card-header {
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .form-switch .form-check-input {
+            width: 3em;
+            height: 1.5em;
+        }
+        
+        .form-text {
+            font-size: 0.875em;
+            color: #6c757d;
+        }
+        
+        .modal-content {
+            border-radius: 15px;
+        }
+        
+        .modal-header {
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .modal-footer {
+            border-radius: 0 0 15px 15px;
+        }
+        
+        .btn-close-white {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    </style>
+} 

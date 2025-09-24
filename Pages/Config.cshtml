@@ -1,0 +1,219 @@
+@page
+@model ConfigModel
+@{
+    ViewData["Title"] = "Cấu hình PM5320";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="display-4">Cấu hình thiết bị PM5320</h1>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="user-info">
+                        <span class="text-muted">Admin: </span>
+                        <strong>@Model.CurrentUser?.Username</strong>
+                        <span class="badge bg-success ms-1">Admin</span>
+                    </div>
+                    <a asp-page="/Device" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert @(Model.IsSuccess ? "alert-success" : "alert-danger") alert-dismissible fade show" role="alert">
+            @Model.Message
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-network-wired"></i> Cấu hình giao thức
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Chọn giao thức</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="Config.Protocol" value="ModbusTcp" id="protocolModbus">
+                                <label class="form-check-label" for="protocolModbus">
+                                    <strong>Modbus TCP/IP</strong>
+                                    <small class="text-muted d-block">Giao thức Modbus qua TCP/IP</small>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="Config.Protocol" value="BacnetIp" id="protocolBacnet">
+                                <label class="form-check-label" for="protocolBacnet">
+                                    <strong>BACnet/IP</strong>
+                                    <small class="text-muted d-block">Giao thức BACnet qua UDP/IP</small>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label asp-for="Config.IpAddress" class="form-label">Địa chỉ IP</label>
+                                    <input asp-for="Config.IpAddress" class="form-control" placeholder="192.168.1.51">
+                                    <span asp-validation-for="Config.IpAddress" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="Config.Port" class="form-label">Cổng</label>
+                                    <input asp-for="Config.Port" class="form-control" placeholder="502">
+                                    <span asp-validation-for="Config.Port" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modbus-settings">
+                            <h6 class="text-primary">Cài đặt Modbus</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="Config.SlaveId" class="form-label">Slave ID</label>
+                                        <input asp-for="Config.SlaveId" class="form-control" placeholder="255">
+                                        <span asp-validation-for="Config.SlaveId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="Config.Timeout" class="form-label">Timeout (ms)</label>
+                                        <input asp-for="Config.Timeout" class="form-control" placeholder="5000">
+                                        <span asp-validation-for="Config.Timeout" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bacnet-settings" style="display: none;">
+                            <h6 class="text-primary">Cài đặt BACnet</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="Config.BacnetDeviceId" class="form-label">Device ID</label>
+                                        <input asp-for="Config.BacnetDeviceId" class="form-control" placeholder="1234">
+                                        <span asp-validation-for="Config.BacnetDeviceId" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="Config.BacnetPort" class="form-label">BACnet Port</label>
+                                        <input asp-for="Config.BacnetPort" class="form-control" placeholder="47808">
+                                        <span asp-validation-for="Config.BacnetPort" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" name="action" value="save" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Lưu cấu hình
+                            </button>
+                            <button type="submit" name="action" value="test" class="btn btn-outline-success">
+                                <i class="fas fa-plug"></i> Test kết nối
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-info-circle"></i> Thông tin
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <h6>Modbus TCP/IP</h6>
+                    <ul class="list-unstyled">
+                        <li><strong>Cổng mặc định:</strong> 502</li>
+                        <li><strong>Slave ID:</strong> 255 (thường dùng)</li>
+                        <li><strong>Timeout:</strong> 5000ms</li>
+                    </ul>
+                    
+                    <h6 class="mt-3">BACnet/IP</h6>
+                    <ul class="list-unstyled">
+                        <li><strong>Cổng mặc định:</strong> 47808</li>
+                        <li><strong>Device ID:</strong> ID thiết bị BACnet</li>
+                        <li><strong>Giao thức:</strong> UDP</li>
+                    </ul>
+
+                    <h6 class="mt-3">Địa chỉ thanh ghi</h6>
+                    <ul class="list-unstyled small">
+                        <li>Điện áp L1-N: 3035</li>
+                        <li>Tần số: 3109</li>
+                        <li>Dòng điện A: 2999</li>
+                        <li>Công suất A: 3053</li>
+                        <li>Hệ số công suất A: 3077</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const protocolRadios = document.querySelectorAll('input[name="Config.Protocol"]');
+        const modbusSettings = document.querySelector('.modbus-settings');
+        const bacnetSettings = document.querySelector('.bacnet-settings');
+        
+        function toggleProtocolSettings() {
+            const selectedProtocol = document.querySelector('input[name="Config.Protocol"]:checked')?.value;
+            
+            if (selectedProtocol === 'ModbusTcp') {
+                modbusSettings.style.display = 'block';
+                bacnetSettings.style.display = 'none';
+                // Set default Modbus port
+                document.querySelector('input[name="Config.Port"]').value = '502';
+            } else if (selectedProtocol === 'BacnetIp') {
+                modbusSettings.style.display = 'none';
+                bacnetSettings.style.display = 'block';
+                // Set default BACnet port
+                document.querySelector('input[name="Config.Port"]').value = '47808';
+            }
+        }
+        
+        protocolRadios.forEach(radio => {
+            radio.addEventListener('change', toggleProtocolSettings);
+        });
+        
+        // Initialize on page load
+        toggleProtocolSettings();
+    });
+</script>
+
+<style>
+    .card {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        border: 1px solid rgba(0, 0, 0, 0.125);
+    }
+    
+    .form-check {
+        margin-bottom: 1rem;
+        padding: 0.75rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+    }
+    
+    .form-check:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .form-check-input:checked ~ .form-check-label {
+        color: #0d6efd;
+    }
+</style> 

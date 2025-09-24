@@ -1,0 +1,157 @@
+================================================================================
+BÁO CÁO QUÉT REGISTER THIẾT BỊ SCHNEIDER ELECTRIC POWERLOGIC PM5320
+================================================================================
+Thời gian tạo: 2025-07-22 15:58:05
+Địa chỉ thiết bị: 192.168.1.107:502
+Slave ID: 255
+================================================================================
+
+ĐIỆN ÁP (VOLTAGE)
+------------------------------------------------------------
+Địa chỉ    Tên                       Đơn vị   Giá trị      Mô tả
+------------------------------------------------------------
+3001       Register 3001            V 0.0053       Dữ liệu float32
+3003       Register 3003            V 0.0056       Dữ liệu float32
+3009       Register 3009            V 0.0053       Dữ liệu float32
+3011       Register 3011            V 4.4309       Dữ liệu float32
+3013       Register 3013            V 1.1090       Dữ liệu float32
+3015       Register 3015            V 5.5399       Dữ liệu float32
+3017       Register 3017            V 5.5399       Dữ liệu float32
+3019       Register 3019            V 329.3345     Dữ liệu float32
+3021       Register 3021            V 330.1892     Dữ liệu float32
+3023       Register 3023            V 328.8120     Dữ liệu float32
+3025       Register 3025            V 329.4453     Dữ liệu float32
+3027       Register 3027            V 213.9559     Dữ liệu float32
+3029       Register 3029            V 204.4926     Dữ liệu float32
+3031       Register 3031            V 189.9548     Dữ liệu float32
+3035       Register 3035            V 202.8011     Dữ liệu float32
+3037       Register 3037            V 0.0336       Dữ liệu float32
+3039       Register 3039            V 0.2258       Dữ liệu float32
+3041       Register 3041            V 0.1922       Dữ liệu float32
+3043       Register 3043            V 0.2258       Dữ liệu float32
+3045       Register 3045            V 5.5004       Dữ liệu float32
+3047       Register 3047            V 0.8341       Dữ liệu float32
+3049       Register 3049            V 6.3344       Dữ liệu float32
+3051       Register 3051            V 6.3344       Dữ liệu float32
+3065       Register 3065            V 0.0010       Dữ liệu float32
+3069       Register 3069            V 0.0011       Dữ liệu float32
+3071       Register 3071            V 0.0011       Dữ liệu float32
+3073       Register 3073            V 0.0011       Dữ liệu float32
+3075       Register 3075            V 0.0032       Dữ liệu float32
+3079       Register 3079            V 2.2104       Dữ liệu float32
+3087       Register 3087            V 1.0214       Dữ liệu float32
+3091       Register 3091            V 0.0042       Dữ liệu float32
+3051       Register 3051            V 6.3344       Dữ liệu float32
+3065       Register 3065            V 0.0010       Dữ liệu float32
+3069       Register 3069            V 0.0011       Dữ liệu float32
+3071       Register 3071            V 0.0011       Dữ liệu float32
+3073       Register 3073            V 0.0011       Dữ liệu float32
+3075       Register 3075            V 0.0032       Dữ liệu float32
+3079       Register 3079            V 2.2184       Dữ liệu float32
+3087       Register 3087            V 1.0209       Dữ liệu float32
+3091       Register 3091            V 0.0056       Dữ liệu float32
+3001       Register 3001            V 0.0053       Dữ liệu float32
+3003       Register 3003            V 0.0056       Dữ liệu float32
+3009       Register 3009            V 0.0053       Dữ liệu float32
+3011       Register 3011            V 4.3012       Dữ liệu float32
+3013       Register 3013            V 0.9197       Dữ liệu float32
+3015       Register 3015            V 5.2210       Dữ liệu float32
+3017       Register 3017            V 5.2210       Dữ liệu float32
+3019       Register 3019            V 329.6673     Dữ liệu float32
+3021       Register 3021            V 328.5119     Dữ liệu float32
+3023       Register 3023            V 329.8528     Dữ liệu float32
+3025       Register 3025            V 329.3440     Dữ liệu float32
+3027       Register 3027            V 215.1626     Dữ liệu float32
+3029       Register 3029            V 203.6794     Dữ liệu float32
+3031       Register 3031            V 189.6756     Dữ liệu float32
+3035       Register 3035            V 202.8392     Dữ liệu float32
+3037       Register 3037            V 0.0981       Dữ liệu float32
+3039       Register 3039            V 0.2527       Dữ liệu float32
+3041       Register 3041            V 0.1545       Dữ liệu float32
+3043       Register 3043            V 0.0629       Dữ liệu float32
+3045       Register 3045            V 5.6042       Dữ liệu float32
+3047       Register 3047            V 0.6775       Dữ liệu float32
+3049       Register 3049            V 6.2817       Dữ liệu float32
+3051       Register 3051            V 6.2817       Dữ liệu float32
+3065       Register 3065            V 0.0010       Dữ liệu float32
+3069       Register 3069            V 0.0011       Dữ liệu float32
+3071       Register 3071            V 0.0011       Dữ liệu float32
+3073       Register 3073            V 0.0011       Dữ liệu float32
+3075       Register 3075            V 0.0032       Dữ liệu float32
+3079       Register 3079            V 2.2154       Dữ liệu float32
+3087       Register 3087            V 1.0285       Dữ liệu float32
+3091       Register 3091            V 0.0054       Dữ liệu float32
+
+CÔNG SUẤT (POWER)
+------------------------------------------------------------
+Địa chỉ    Tên                       Đơn vị   Giá trị      Mô tả
+------------------------------------------------------------
+3081       Register 3081            kW -1.7932      Dữ liệu float32
+3089       Register 3089            kW -1.6873      Dữ liệu float32
+3081       Register 3081            kW -1.7965      Dữ liệu float32
+3089       Register 3089            kW -1.6896      Dữ liệu float32
+3081       Register 3081            kW -1.7921      Dữ liệu float32
+3089       Register 3089            kW -1.7221      Dữ liệu float32
+
+HỆ SỐ CÔNG SUẤT (POWER FACTOR)
+------------------------------------------------------------
+Địa chỉ    Tên                       Đơn vị   Giá trị      Mô tả
+------------------------------------------------------------
+3053       Register 3053            - -0.0002      Dữ liệu float32
+3055       Register 3055            - -0.0002      Dữ liệu float32
+3057       Register 3057            - -0.0002      Dữ liệu float32
+3059       Register 3059            - -0.0007      Dữ liệu float32
+3061       Register 3061            - -0.0011      Dữ liệu float32
+3063       Register 3063            - -0.0011      Dữ liệu float32
+3067       Register 3067            - -0.0011      Dữ liệu float32
+3077       Register 3077            - -0.1947      Dữ liệu float32
+3083       Register 3083            - -0.2039      Dữ liệu float32
+3085       Register 3085            - -0.6531      Dữ liệu float32
+3053       Register 3053            - -0.0002      Dữ liệu float32
+3055       Register 3055            - -0.0002      Dữ liệu float32
+3057       Register 3057            - -0.0002      Dữ liệu float32
+3059       Register 3059            - -0.0007      Dữ liệu float32
+3061       Register 3061            - -0.0011      Dữ liệu float32
+3063       Register 3063            - -0.0010      Dữ liệu float32
+3067       Register 3067            - -0.0011      Dữ liệu float32
+3077       Register 3077            - -0.1933      Dữ liệu float32
+3083       Register 3083            - -0.2050      Dữ liệu float32
+3085       Register 3085            - -0.6519      Dữ liệu float32
+3053       Register 3053            - -0.0002      Dữ liệu float32
+3055       Register 3055            - -0.0002      Dữ liệu float32
+3057       Register 3057            - -0.0002      Dữ liệu float32
+3059       Register 3059            - -0.0007      Dữ liệu float32
+3061       Register 3061            - -0.0011      Dữ liệu float32
+3063       Register 3063            - -0.0011      Dữ liệu float32
+3067       Register 3067            - -0.0011      Dữ liệu float32
+3077       Register 3077            - -0.1913      Dữ liệu float32
+3083       Register 3083            - -0.2048      Dữ liệu float32
+3085       Register 3085            - -0.6773      Dữ liệu float32
+
+REGISTER KHÁC
+------------------------------------------------------------
+Địa chỉ    Tên                       Đơn vị   Giá trị      Mô tả
+------------------------------------------------------------
+3007       Register 3007            - nan          Dữ liệu float32
+3007       Register 3007            - nan          Dữ liệu float32
+
+THỐNG KÊ TỔNG QUAN
+------------------------------------------------------------
+Tổng số register có dữ liệu: 109
+Register điện áp: 71
+Register dòng điện: 0
+Register tần số: 0
+Register công suất: 6
+Register hệ số công suất: 30
+Register khác: 2
+
+
+THÔNG TIN KỸ THUẬT
+============================================================
+• Protocol: Modbus TCP
+• Port: 502
+• Data Type: Float32 (2 registers)
+• Byte Order: Big Endian, Little Endian, Modbus Swapped
+• Update Rate: 1 giây
+• Accuracy: ±0.1% cho điện áp và dòng điện
+• Range: 0-1000V cho điện áp, 0-2000A cho dòng điện
